@@ -68,7 +68,7 @@ const nextConfig: NextConfig = {
   },
   images: {
     // WebP only, at quality 95. next/image caps AVIF at encoder quality 63 (it scales
-    // `quality` by 50/80), which smooths skin, stubble and towel texture in Restora's dark
+    // `quality` by 50/80), which smooths skin, stubble and fabric texture in the dark
     // photos. WebP 95 measured VMAF 95-96 against the originals (indistinguishable); AVIF at
     // its best, 92-93; the old default (AVIF at quality 75), 87-89.
     formats: ["image/webp"],

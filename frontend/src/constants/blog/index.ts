@@ -5,16 +5,16 @@ import { BLOG_POSTS } from "./posts";
 
 export { BLOG_POSTS };
 
-/** The /blogs page. Placeholder copy. */
+/** The /blogs page. */
 export const BLOG_INDEX: BlogIndexProps = {
   heading: "blogs",
   intro:
-    "Notes on massage, recovery and rest from our therapists: practical, short and easy to read.",
+    "Notes on skin, injectables and hair from the clinic team: practical, short and easy to read.",
   posts: BLOG_POSTS,
 };
 
 /** Call to action at the end of every post. */
-export const BLOG_ACTION: CallToAction = { label: "Book a treatment", href: "/book" };
+export const BLOG_ACTION: CallToAction = { label: "Book a consultation", href: "/book" };
 
 /** How many other posts to suggest under a post. */
 const MORE_POSTS_COUNT = 3;

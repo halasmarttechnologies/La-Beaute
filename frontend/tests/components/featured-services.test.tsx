@@ -6,22 +6,20 @@ import type { FeaturedService } from "@/types/service";
 
 const SERVICES: readonly FeaturedService[] = [
   {
-    title: "release",
-    name: "Deep Tissue",
-    description: "Slow, firm pressure for lasting tension.",
-    duration: "60 min",
-    href: "/services/deep-tissue",
-    iconSrc: "/images/services/icons/deep-tissue.webp",
-    imageSrc: "/images/services/photos/deep-tissue.webp",
+    title: "glow",
+    name: "HydraFacial",
+    description: "Deep cleansing, exfoliation and hydration in one session.",
+    duration: "45 min",
+    href: "/services/hydrafacial",
+    imageSrc: "/images/treatments/hydrafacial.jpg",
   },
   {
-    title: "unwind",
-    name: "Swedish Relaxation",
-    description: "Long, flowing strokes to settle body and mind.",
-    duration: "90 min",
-    href: "/services/swedish-relaxation",
-    iconSrc: "/images/services/icons/swedish-relaxation.webp",
-    imageSrc: "/images/services/photos/swedish-relaxation.webp",
+    title: "define",
+    name: "Dermal Fillers",
+    description: "Subtle volume and definition that still looks like you.",
+    duration: "45 min",
+    href: "/services/dermal-fillers",
+    imageSrc: "/images/treatments/dermal-fillers.jpg",
   },
 ];
 
@@ -56,8 +54,8 @@ describe("FeaturedServices", () => {
   });
 
   it.each(SERVICES)(
-    "renders the icon and hover photo for $name as decorative images",
-    ({ name, iconSrc, imageSrc }) => {
+    "fills the card for $name with its photo, as a decorative image",
+    ({ name, imageSrc }) => {
       renderSection();
 
       const card = screen.getByRole("heading", { name }).closest("article") as HTMLElement;
@@ -66,10 +64,7 @@ describe("FeaturedServices", () => {
       const sources = images.map((img) => decodeURIComponent(img.getAttribute("src") ?? ""));
 
       images.forEach((img) => expect(img).toHaveAttribute("alt", ""));
-      expect(sources).toEqual([
-        expect.stringContaining(imageSrc),
-        expect.stringContaining(iconSrc),
-      ]);
+      expect(sources).toEqual([expect.stringContaining(imageSrc)]);
     },
   );
 });

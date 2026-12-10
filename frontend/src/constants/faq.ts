@@ -1,7 +1,8 @@
 import type { FaqGroup } from "@/components/faq";
+import { CLINIC } from "@/constants/booking";
 import { SITE_NAME } from "@/constants/site";
 
-/** Placeholder answers; keep them consistent with the Terms (cancellations, gift cards). */
+/** Keep these answers consistent with the Terms (cancellations, gift vouchers). */
 export const FAQ_CONTENT: {
   heading: string;
   intro: readonly string[];
@@ -16,36 +17,32 @@ export const FAQ_CONTENT: {
       heading: "Booking",
       items: [
         {
-          title: "How do I book a treatment?",
-          body: "Choose a treatment, pick a date and time, and add your details on our booking page. WhatsApp then opens with your booking written out: tap send, and our team confirms it there. You can also message us on WhatsApp at +971 55 968 5833.",
+          title: "How do I book an appointment?",
+          body: "Choose a treatment, pick a date and time, and add your details on our booking page. WhatsApp then opens with your booking written out: tap send, and our team confirms it there. You can also call or message us on 07894 428853.",
+        },
+        {
+          title: "Is the consultation really free?",
+          body: "Yes. The first consultation costs nothing and carries no obligation. You will be assessed, given an honest recommendation and a written cost, and you can take that away and think about it.",
+        },
+        {
+          title: "Where is the clinic?",
+          body: `${CLINIC.street}, ${CLINIC.city} ${CLINIC.postcode}. We are in the city centre, a short walk from the Broadway and both stations.`,
+        },
+        {
+          title: "Can I be seen online instead?",
+          body: "Initial consultations can be held by video if that is easier. Any treatment itself has to happen at the clinic.",
         },
         {
           title: "How early should I book?",
-          body: "Message us as early as you can, especially if you have a fixed time in mind.",
-        },
-        {
-          title: "Can I request a same-day session?",
-          body: "Yes, you can send a request. Our team will check availability and reply with your options.",
-        },
-        {
-          title: "How long does each session last?",
-          body: "You can select 60, 90 or 120 minutes. Available durations depend on the treatment, and longer sessions allow more time for specific areas.",
+          body: "As early as you can, especially for evenings and Saturdays. Same-day requests are welcome and we will reply with what is free.",
         },
         {
           title: "Can I book for someone else?",
-          body: "Send us their name, contact number and location, along with your own details.",
-        },
-        {
-          title: "How do I reschedule?",
-          body: "Message us on the same WhatsApp number with your name and booking time.",
+          body: "Yes. Send us their name and contact number along with your own details, and we will confirm directly with them.",
         },
         {
           title: "What is your cancellation policy?",
           body: "Please give us at least 24 hours' notice to cancel or reschedule. Late cancellations and missed appointments may be charged.",
-        },
-        {
-          title: "Where does the treatment take place?",
-          body: "Wherever suits you, anywhere in the UAE: at home, at your hotel or at the office. Your therapist comes to you and starts with a short consultation before your treatment begins.",
         },
       ],
     },
@@ -53,50 +50,54 @@ export const FAQ_CONTENT: {
       heading: "Treatments",
       items: [
         {
-          title: "Which massage is right for me?",
-          body: "Swedish Relaxation suits stress relief and general wellbeing; Deep Tissue and Sports Recovery focus on tension, knots and active bodies. Not sure? Our Signature Restora treatment is tailored to what your body needs on the day.",
+          title: "Which treatment is right for me?",
+          body: "That is exactly what the consultation is for. As a guide: HydraFacial for dull or congested skin, dermal fillers for lost volume, our non-surgical facelift for overall ageing, pigmentation treatment for uneven tone, fat dissolving for a double chin, and laser hair regrowth for thinning hair.",
         },
         {
-          title: "Does Restora serve both men and women?",
-          body: "Yes. Restora welcomes both men and women. Mention any therapist preference while booking, and our team will confirm availability.",
+          title: "Will I look like I have had something done?",
+          body: "Not the way we work. We treat in small amounts and build across appointments. If you ask for more than we believe suits your face, we will tell you.",
         },
         {
-          title: "Can I choose the pressure?",
-          body: "Always. Your therapist will check in before and during the treatment, and you can ask for lighter or firmer pressure at any time.",
+          title: "How much downtime should I expect?",
+          body: "HydraFacial has none. Injectable treatments can bruise and swell for a few days. Fat dissolving swells noticeably for up to a week. We will tell you exactly what to expect before you book.",
         },
         {
-          title: "Can I have a massage while pregnant?",
-          body: "Yes. Our Prenatal treatment is designed for expecting mothers, with careful positioning and gentle techniques. Please let us know how far along you are when you book.",
+          title: "How long do results last?",
+          body: "Dermal fillers usually last six to twelve months. Anti-wrinkle treatment lasts three to four months. Pigmentation and hair treatments are courses that need maintenance. Your plan sets out the timeline for yours.",
         },
         {
-          title: "What if I have a medical condition or injury?",
-          body: "Please tell us when booking and before your treatment. Your therapist will adapt the session, and for some conditions we may ask you to check with your doctor first.",
-        },
-      ],
-    },
-    {
-      heading: "Your visit",
-      items: [
-        {
-          title: "What should I wear?",
-          body: "Wear whatever is comfortable. You'll undress to your level of comfort, and you'll be covered with fresh linens throughout, with only the area being treated uncovered.",
+          title: "Can I be treated while pregnant or breastfeeding?",
+          body: "We do not carry out injectable treatments during pregnancy or breastfeeding. Some facials can be adapted; please tell us when you book so we can advise you.",
         },
         {
-          title: "What should I prepare before my visit?",
-          body: "Keep a quiet area clear for the table. A quick shower and a light meal beforehand can help you feel comfortable.",
-        },
-        {
-          title: "Do you offer fragrance-free treatments?",
-          body: "Yes. Just ask, and your therapist will use fragrance-free oils.",
+          title: "What if I have a medical condition or take medication?",
+          body: "Tell us at the consultation. Blood thinners, autoimmune conditions, thyroid problems, roaccutane and some other medications change what is safe and what will work. For a few conditions we will ask you to speak to your GP first.",
         },
       ],
     },
     {
-      heading: "Gift cards",
+      heading: "Pricing",
       items: [
         {
-          title: "How do gift cards work?",
-          body: `${SITE_NAME} gift cards can be used for any treatment on our menu. They are valid for the period shown on the card and can't be exchanged for cash.`,
+          title: "What does treatment cost?",
+          body: "Prices depend on the treatment and how long the appointment takes. You see the price on the booking page before you send anything, and the full cost of a plan is written down at your consultation.",
+        },
+        {
+          title: "Do you offer packages?",
+          body: "Yes. Courses such as pigmentation and hair regrowth are priced as a package, which works out lower than paying per session. Ask us at your consultation.",
+        },
+        {
+          title: "Is there anything to pay on the day I book?",
+          body: "No deposit is taken through the website. Payment is made at the clinic.",
+        },
+      ],
+    },
+    {
+      heading: "Gift vouchers",
+      items: [
+        {
+          title: "How do gift vouchers work?",
+          body: `${SITE_NAME} gift vouchers can be used towards any treatment on our menu. They are valid for the period shown on the voucher and cannot be exchanged for cash. The recipient still has a consultation before anything is carried out.`,
         },
       ],
     },

@@ -10,39 +10,50 @@ import {
   parseTime,
   startTimes,
   timeParam,
-  uaeClock,
+  clinicClock,
 } from "@/lib/booking";
 
-/** A moment given in UAE time (UTC+4). */
-const uae = (local: string) => new Date(`${local}+04:00`);
+/** A moment given in the clinic's local time. December is GMT, so UTC. */
+const clinic = (local: string) => new Date(`${local}Z`);
 
-describe("uaeClock", () => {
-  it("reads the date and time in the UAE, wherever the visitor is", () => {
-    // 20:30 in London is 00:30 the next day in the UAE.
-    expect(uaeClock(new Date("2026-12-08T20:30:00Z"))).toEqual({ date: "2026-12-09", minutes: 30 });
+describe("clinicClock", () => {
+  it("reads the date and time at the clinic, wherever the visitor is", () => {
+    // 20:30 GMT is 00:30 the next day in Dubai, but still 20:30 in Bradford.
+    expect(clinicClock(new Date("2026-12-08T20:30:00Z"))).toEqual({
+      date: "2026-12-08",
+      minutes: 20 * 60 + 30,
+    });
+  });
+
+  it("follows British Summer Time", () => {
+    // 12:00 UTC in July is 13:00 in Bradford.
+    expect(clinicClock(new Date("2027-07-08T12:00:00Z"))).toEqual({
+      date: "2027-07-08",
+      minutes: 13 * 60,
+    });
   });
 });
 
 describe("startTimes", () => {
-  it("offers every half hour from 9 am to midnight on a later day", () => {
-    const times = startTimes("2026-12-10", uae("2026-12-08T12:00:00"));
+  it("offers every half hour from 9 am to 7 pm on a later day", () => {
+    const times = startTimes("2026-12-10", clinic("2026-12-08T12:00:00"));
 
     expect(times[0]).toBe(9 * 60);
-    expect(times.at(-1)).toBe(24 * 60);
-    expect(times).toHaveLength(31);
+    expect(times.at(-1)).toBe(19 * 60);
+    expect(times).toHaveLength(21);
   });
 
   it("starts today's times at least two hours from now", () => {
-    expect(startTimes("2026-12-08", uae("2026-12-08T13:10:00"))[0]).toBe(15 * 60 + 30);
+    expect(startTimes("2026-12-08", clinic("2026-12-08T13:10:00"))[0]).toBe(15 * 60 + 30);
   });
 
-  it("keeps midnight today only while it is two hours away", () => {
-    expect(startTimes("2026-12-08", uae("2026-12-08T21:59:00"))).toEqual([24 * 60]);
-    expect(startTimes("2026-12-08", uae("2026-12-08T22:01:00"))).toEqual([]);
+  it("keeps the last appointment today only while it is two hours away", () => {
+    expect(startTimes("2026-12-08", clinic("2026-12-08T16:59:00"))).toEqual([19 * 60]);
+    expect(startTimes("2026-12-08", clinic("2026-12-08T17:01:00"))).toEqual([]);
   });
 
   it("offers nothing in the past or beyond the booking window", () => {
-    const now = uae("2026-12-08T12:00:00");
+    const now = clinic("2026-12-08T12:00:00");
 
     expect(startTimes("2026-12-07", now)).toEqual([]);
     expect(startTimes("2027-01-30", now)).toEqual([]);
@@ -51,7 +62,7 @@ describe("startTimes", () => {
 
 describe("bookableDates", () => {
   it("lists today and the following days", () => {
-    const dates = bookableDates(uae("2026-12-08T12:00:00"));
+    const dates = bookableDates(clinic("2026-12-08T12:00:00"));
 
     expect(dates[0]).toBe("2026-12-08");
     expect(dates).toHaveLength(BOOKING_DAYS);
@@ -59,16 +70,16 @@ describe("bookableDates", () => {
   });
 
   it("starts tomorrow once today has no times left", () => {
-    expect(bookableDates(uae("2026-12-08T23:00:00"))[0]).toBe("2026-12-09");
+    expect(bookableDates(clinic("2026-12-08T18:00:00"))[0]).toBe("2026-12-09");
   });
 });
 
 describe("isBookable", () => {
-  const now = uae("2026-12-08T12:00:00");
+  const now = clinic("2026-12-08T12:00:00");
 
   it.each([
     ["a listed time", "2026-12-10", 18 * 60 + 30, true],
-    ["midnight", "2026-12-10", 24 * 60, true],
+    ["the last appointment", "2026-12-10", 19 * 60, true],
     ["a time between slots", "2026-12-10", 10 * 60 + 15, false],
     ["before opening", "2026-12-10", 8 * 60 + 30, false],
     ["a past day", "2026-12-01", 12 * 60, false],
@@ -83,7 +94,7 @@ describe("parseTime and timeParam", () => {
   it.each([
     ["18:30", 18 * 60 + 30],
     ["09:00", 9 * 60],
-    ["24:00", 24 * 60],
+    ["19:00", 19 * 60],
   ])("reads %s", (value, minutes) => {
     expect(parseTime(value)).toBe(minutes);
     expect(timeParam(minutes)).toBe(value);

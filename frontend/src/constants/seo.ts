@@ -1,9 +1,9 @@
 /**
- * What search engines show for each page: the title (the layout adds " | Restora") and the
+ * What search engines show for each page: the title (the layout adds " | La Beauté") and the
  * description under it. Each is written for the searches that page should be found by
- * ("deep tissue massage at home", "massage Dubai", …) and stays true to the page.
+ * ("aesthetic clinic Bradford", "hydrafacial Bradford", …) and stays true to the page.
  *
- * Keep titles under ~50 characters (Google cuts at about 60, and " | Restora" adds 10) and
+ * Keep titles under ~48 characters (Google cuts at about 60, and " | La Beauté" adds 12) and
  * descriptions between about 120 and 160.
  */
 
@@ -12,89 +12,89 @@ export interface PageSeo {
   readonly description: string;
 }
 
-/** The home page title stands alone, without the " | Restora" suffix. */
+/** The home page title stands alone, without the " | La Beauté" suffix. */
 export const HOME_SEO: PageSeo = {
-  title: "Restora | Luxury Massage at Home Across the UAE",
+  title: "Aesthetic Clinic in Bradford | La Beauté",
   description:
-    "Luxury massage at home, anywhere in the UAE: deep tissue, Swedish, sports recovery, prenatal and reflexology. Our therapists come to you. Book on WhatsApp.",
+    "Advanced skin, body and hair treatments at our Bradford clinic: HydraFacial, dermal fillers, non-surgical facelift, pigmentation and hair regrowth.",
 };
 
 export const PAGE_SEO = {
   services: {
-    title: "Massage Treatments at Home",
+    title: "Aesthetic Treatments in Bradford",
     description:
-      "Every Restora treatment, at your home, hotel or office across the UAE: deep tissue, Swedish relaxation, sports recovery, prenatal, reflexology and more.",
+      "Every treatment at La Beauté, Bradford: HydraFacial, dermal fillers, non-surgical facelift, skin pigmentation, fat dissolving and laser hair regrowth.",
   },
   about: {
-    title: "About Restora",
+    title: "About Our Bradford Clinic",
     description:
-      "Restora brings considered massage and wellness treatments to your home, hotel or office across the UAE. Our approach, our therapists and what we stand for.",
+      "La Beauté is a skin and hair clinic in Bradford built on honest advice, evidence-based treatment and long-term skin health. Meet the clinic and how we work.",
   },
   book: {
-    title: "Book a Massage at Home",
+    title: "Book a Consultation",
     description:
-      "Book an at-home massage anywhere in the UAE: choose your treatment, date and time, see your price, and send your booking to Restora on WhatsApp.",
+      "Book your free consultation at La Beauté, 10 North Parade, Bradford: choose your treatment, date and time, and send your booking to us on WhatsApp.",
   },
   contact: {
-    title: "Contact Restora",
+    title: "Contact Us",
     description:
-      "Questions about bookings, treatments or gift cards? Message Restora on WhatsApp at +971 55 968 5833 or send us a note. We reply every day, 9am to 9pm.",
+      "Questions about treatments, pricing or gift vouchers? Call La Beauté on 07894 428853, email info@la-beaute.co.uk or visit us at 10 North Parade, Bradford.",
   },
   faq: {
-    title: "Massage FAQ",
+    title: "Aesthetic Treatment FAQ",
     description:
-      "Answers about booking an at-home massage with Restora: where treatments take place, cancellations, choosing a massage, pressure, pregnancy and more.",
+      "Answers about treatment at La Beauté in Bradford: consultations, pricing, downtime, how results are planned, aftercare, safety and cancellations.",
   },
   blogs: {
-    title: "Massage & Wellness Blog",
+    title: "Skin & Hair Blog",
     description:
-      "Guides on massage, recovery and rest from the Restora team: how often to book, deep tissue or Swedish, recovering after training and massage in pregnancy.",
+      "Notes on skin, injectables and hair from the La Beauté clinic team: choosing a treatment, what results to expect, aftercare and protecting your skin.",
   },
   privacy: {
     title: "Privacy Policy",
-    description: "How Restora collects, uses and protects your personal information.",
+    description: "How La Beauté collects, uses and protects your personal information.",
   },
   terms: {
     title: "Terms and Conditions",
-    description: "The terms for using the Restora website and booking treatments.",
+    description: "The terms for using the La Beauté website and booking treatments.",
   },
   accessibility: {
     title: "Accessibility",
     description:
-      "Restora's accessibility statement: the standard we work to, what we have done and how to get help.",
+      "La Beauté's accessibility statement: the standard we work to, what we have done and how to get help.",
   },
 } as const satisfies Record<string, PageSeo>;
 
 /** One per treatment, keyed by its URL segment. */
 export const SERVICE_SEO = {
-  "deep-tissue": {
-    title: "Deep Tissue Massage at Home",
+  hydrafacial: {
+    title: "HydraFacial in Bradford",
     description:
-      "Deep tissue massage at home across the UAE: slow, focused pressure for chronic tension, knots and tight backs. 60 or 90 minutes. Book on WhatsApp.",
+      "HydraFacial at La Beauté, Bradford: cleansing, exfoliation, painless extraction and hydration in one session, with no downtime. Book a free consultation.",
   },
-  "swedish-relaxation": {
-    title: "Swedish Massage at Home",
+  "dermal-fillers": {
+    title: "Dermal Fillers in Bradford",
     description:
-      "Swedish relaxation massage at home across the UAE: long, flowing strokes to ease stress and help you sleep. 60 or 90 minutes. Book on WhatsApp.",
+      "Dermal fillers at La Beauté, Bradford: hyaluronic acid for lips, cheeks, chin and jawline, placed in small amounts for a natural, balanced result.",
   },
-  "sports-recovery": {
-    title: "Sports Recovery Massage at Home",
+  "non-surgical-facelift": {
+    title: "Non-Surgical Facelift in Bradford",
     description:
-      "Sports massage at home across the UAE: targeted work and assisted stretching for sore muscles, mobility and faster recovery. Book on WhatsApp.",
+      "Non-surgical facelift at La Beauté, Bradford: anti-wrinkle treatment, skin boosters and collagen stimulation combined into one costed plan. No downtime.",
   },
-  prenatal: {
-    title: "Prenatal Massage at Home",
+  "skin-pigmentation": {
+    title: "Pigmentation Treatment in Bradford",
     description:
-      "Pregnancy massage at home across the UAE: a gentle, carefully positioned treatment to ease common pregnancy discomfort. 60 minutes. Book on WhatsApp.",
+      "Pigmentation treatment at La Beauté, Bradford: a graded course for melasma, sun damage and post-acne marks, safe for all skin tones. Free consultation.",
   },
-  "signature-restora": {
-    title: "Signature Full Body Massage at Home",
+  "fat-dissolving": {
+    title: "Fat Dissolving Injections in Bradford",
     description:
-      "Restora's signature full body massage at home across the UAE: deep tissue and relaxation, tailored to you. 90 or 120 minutes. Book on WhatsApp.",
+      "Fat dissolving injections at La Beauté, Bradford: injectable lipolysis for a double chin, jowls and other small, stubborn pockets. Book a consultation.",
   },
-  reflexology: {
-    title: "Reflexology at Home",
+  "laser-hair-regrowth": {
+    title: "Hair Regrowth Treatment in Bradford",
     description:
-      "Foot reflexology at home across the UAE: pressure-point work on the feet and hands to release tension and restore balance. 45 or 60 minutes.",
+      "Laser hair regrowth at La Beauté, Bradford: low-level laser therapy and scalp micro-needling for thinning hair, for men and women. Free consultation.",
   },
 } as const satisfies Record<string, PageSeo>;

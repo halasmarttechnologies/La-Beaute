@@ -1,5 +1,5 @@
 import { messages } from "@/i18n";
-import { formatAed, type Quote } from "@/lib/booking";
+import { formatGbp, type Quote } from "@/lib/booking";
 
 /**
  * A price, with the usual price struck through while an offer runs. Screen readers hear
@@ -21,12 +21,12 @@ export function PriceTag({
   const usual = total ? price.regularTotal : price.regularPerPerson;
   return (
     <span className={className}>
-      <span className="whitespace-nowrap">{formatAed(amount)}</span>
+      <span className="whitespace-nowrap">{formatGbp(amount)}</span>
       {price.offer && (
         <>
-          <span className="sr-only">{`, ${messages.booking.usually} ${formatAed(usual)}`}</span>
+          <span className="sr-only">{`, ${messages.booking.usually} ${formatGbp(usual)}`}</span>
           <s aria-hidden="true" className="ml-1 whitespace-nowrap opacity-55">
-            {formatAed(usual)}
+            {formatGbp(usual)}
           </s>
         </>
       )}

@@ -8,7 +8,7 @@ import { PAGE_SEO } from "@/constants/seo";
 
 import { renderPage } from "./render-page";
 
-const cardList = () => screen.getByRole("list", { name: "All services" });
+const cardList = () => screen.getByRole("list", { name: "All treatments" });
 const cardNames = () =>
   within(cardList())
     .getAllByRole("heading", { level: 3 })
@@ -48,7 +48,7 @@ describe("Services page", () => {
     renderPage(<ServicesPage />);
     const [, ...categories] = SERVICES_MENU.filters;
     const filters = within(screen.getByRole("main")).getByRole("group", {
-      name: "Filter services",
+      name: "Filter treatments",
     });
 
     categories.forEach(({ label, category }) => {

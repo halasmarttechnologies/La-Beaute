@@ -21,7 +21,7 @@ const MEDIA_CLASS = "absolute inset-0 size-full object-cover";
 
 /**
  * Horizontally scrolling photo strip with arrow controls and a scroll-progress line. Shared by
- * the home page ("you + restora") and the service pages ("felt by you").
+ * the home page ("you + la beauté") and the treatment pages ("seen at the clinic").
  *
  * Phones (below 640px) show the pictures alone: no panel, no visible heading and no social
  * link, one square-cornered tile at a time running the full width of the screen. The heading

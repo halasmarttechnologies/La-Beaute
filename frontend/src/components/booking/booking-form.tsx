@@ -3,7 +3,12 @@
 import { useEffect, useRef, useState, type FormEvent, type ReactNode } from "react";
 
 import { SelectField, TextAreaField, TextField } from "@/components/form-field";
-import { EMIRATES, MAX_GUESTS, THERAPIST_PREFERENCES, WHATSAPP } from "@/constants/booking";
+import {
+  APPOINTMENT_TYPES,
+  MAX_GUESTS,
+  CLINICIAN_PREFERENCES,
+  WHATSAPP,
+} from "@/constants/booking";
 import { messages } from "@/i18n";
 import {
   BOOKING_LIMITS,
@@ -50,9 +55,9 @@ function FormSection({
 /**
  * The booking form on /book: treatment, date and time, then the visitor's details. On submit
  * everything is checked (`validateBooking`); if it passes, WhatsApp opens with the booking
- * written out to Restora, and the visitor taps send.
+ * written out to the clinic, and the visitor taps send.
  *
- * Nothing is sent to or stored on Restora's servers: the booking goes from the visitor's
+ * Nothing is sent to or stored on our servers: the booking goes from the visitor's
  * browser straight into their own WhatsApp. There is no endpoint to attack or spam, and no
  * personal data to protect at rest.
  */
@@ -103,9 +108,9 @@ export function BookingForm({ services, initial }: BookingFormProps) {
       date,
       time,
       name: typed("name"),
-      emirate: typed("emirate"),
+      appointmentType: typed("appointmentType"),
       address: typed("address"),
-      therapist: typed("therapist"),
+      clinician: typed("clinician"),
       notes: typed("notes"),
     };
 
@@ -194,11 +199,11 @@ export function BookingForm({ services, initial }: BookingFormProps) {
             required
           />
           <SelectField
-            name="emirate"
-            label={text.emirate}
-            options={EMIRATES}
+            name="appointmentType"
+            label={text.appointmentType}
+            options={APPOINTMENT_TYPES}
             defaultValue=""
-            error={errors.emirate}
+            error={errors.appointmentType}
             required
           />
           <TextField
@@ -210,11 +215,11 @@ export function BookingForm({ services, initial }: BookingFormProps) {
             required
           />
           <SelectField
-            name="therapist"
-            label={text.therapist}
-            options={THERAPIST_PREFERENCES}
+            name="clinician"
+            label={text.clinician}
+            options={CLINICIAN_PREFERENCES}
             defaultValue=""
-            error={errors.therapist}
+            error={errors.clinician}
           />
           <TextAreaField
             name="notes"

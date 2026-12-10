@@ -60,7 +60,7 @@ describe("next.config caching for repeat visits", () => {
     expect(nextConfig.images?.minimumCacheTTL).toBeGreaterThanOrEqual(THIRTY_DAYS);
   });
 
-  it("serves photos as WebP at quality 95, so dark skin and towel texture survive", () => {
+  it("serves photos as WebP at quality 95, so skin and fabric texture survive", () => {
     expect(nextConfig.images?.formats).toEqual(["image/webp"]);
     // One allowed quality: every image (with or without a `quality` prop) is served at it.
     expect(nextConfig.images?.qualities).toEqual([95]);

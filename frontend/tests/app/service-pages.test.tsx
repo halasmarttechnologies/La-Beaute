@@ -6,18 +6,22 @@ import type { Metadata } from "next";
 import type { ReactElement } from "react";
 import { describe, expect, it } from "vitest";
 
-import DeepTissuePage, { metadata as deepTissue } from "@/app/(site)/services/deep-tissue/page";
-import PrenatalPage, { metadata as prenatal } from "@/app/(site)/services/prenatal/page";
-import ReflexologyPage, { metadata as reflexology } from "@/app/(site)/services/reflexology/page";
-import SignatureRestoraPage, {
-  metadata as signatureRestora,
-} from "@/app/(site)/services/signature-restora/page";
-import SportsRecoveryPage, {
-  metadata as sportsRecovery,
-} from "@/app/(site)/services/sports-recovery/page";
-import SwedishRelaxationPage, {
-  metadata as swedishRelaxation,
-} from "@/app/(site)/services/swedish-relaxation/page";
+import DermalFillersPage, {
+  metadata as dermalFillers,
+} from "@/app/(site)/services/dermal-fillers/page";
+import FatDissolvingPage, {
+  metadata as fatDissolving,
+} from "@/app/(site)/services/fat-dissolving/page";
+import HydrafacialPage, { metadata as hydrafacial } from "@/app/(site)/services/hydrafacial/page";
+import LaserHairRegrowthPage, {
+  metadata as laserHairRegrowth,
+} from "@/app/(site)/services/laser-hair-regrowth/page";
+import NonSurgicalFaceliftPage, {
+  metadata as nonSurgicalFacelift,
+} from "@/app/(site)/services/non-surgical-facelift/page";
+import SkinPigmentationPage, {
+  metadata as skinPigmentation,
+} from "@/app/(site)/services/skin-pigmentation/page";
 import { FEATURED_SERVICES, SERVICES } from "@/constants/services";
 import { SERVICE_SEO } from "@/constants/seo";
 import { createServicePage } from "@/constants/services/create-service-page";
@@ -25,12 +29,12 @@ import { createServicePage } from "@/constants/services/create-service-page";
 import { renderPage } from "./render-page";
 
 const PAGES: [string, () => ReactElement, Metadata][] = [
-  ["Deep Tissue", () => <DeepTissuePage />, deepTissue],
-  ["Swedish Relaxation", () => <SwedishRelaxationPage />, swedishRelaxation],
-  ["Sports Recovery", () => <SportsRecoveryPage />, sportsRecovery],
-  ["Prenatal", () => <PrenatalPage />, prenatal],
-  ["Signature Restora", () => <SignatureRestoraPage />, signatureRestora],
-  ["Reflexology", () => <ReflexologyPage />, reflexology],
+  ["HydraFacial", () => <HydrafacialPage />, hydrafacial],
+  ["Dermal Fillers", () => <DermalFillersPage />, dermalFillers],
+  ["Non-Surgical Facelift", () => <NonSurgicalFaceliftPage />, nonSurgicalFacelift],
+  ["Skin Pigmentation", () => <SkinPigmentationPage />, skinPigmentation],
+  ["Fat Dissolving", () => <FatDissolvingPage />, fatDissolving],
+  ["Laser Hair Regrowth", () => <LaserHairRegrowthPage />, laserHairRegrowth],
 ];
 
 describe.each(PAGES)("%s page", (name, page, metadata) => {
@@ -100,6 +104,6 @@ describe("createServicePage", () => {
   });
 
   it("fails loudly for a pairing that is not on the menu", () => {
-    expect(() => createServicePage("deep-tissue", { ...own, pairings: ["nope"] })).toThrow(/nope/);
+    expect(() => createServicePage("hydrafacial", { ...own, pairings: ["nope"] })).toThrow(/nope/);
   });
 });

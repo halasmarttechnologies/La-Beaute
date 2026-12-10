@@ -9,7 +9,7 @@ export const ACCESSIBILITY_STATEMENT: ContentPage = {
   heading: "accessibility",
   intro: [
     `${SITE_NAME} wants everyone to be able to find information, get in touch and book with ease, whatever their abilities or the technology they use.`,
-    "Last reviewed: 20 November 2026.",
+    "Last reviewed: 9 December 2026.",
   ],
   sections: [
     {
@@ -29,7 +29,7 @@ export const ACCESSIBILITY_STATEMENT: ContentPage = {
         "Animations are reduced or switched off when your device asks for reduced motion, and videos then wait for you to press play.",
         "Every video has a pause button, and plays only while it is on screen.",
         "Pages adapt to any screen size and to browser zoom up to 400% without losing content.",
-        "Dark text on light backgrounds (and white on dark) from a simple two-colour palette.",
+        "Dark text on light backgrounds (and white on dark) from a small, deliberate palette: cream, near-black, white and the brand bronze.",
       ],
     },
     {

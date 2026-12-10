@@ -7,7 +7,7 @@ import { SERVICES_MENU } from "@/constants/services-menu";
 
 const trigger = () => screen.getByRole("button", { name: "Services" });
 const panel = () => document.getElementById(trigger().getAttribute("aria-controls") ?? "")!;
-const cardList = () => within(panel()).getByRole("list", { name: "Services" });
+const cardList = () => within(panel()).getByRole("list", { name: "Treatments" });
 const cardNames = () =>
   within(cardList())
     .getAllByRole("heading", { level: 3 })
@@ -123,10 +123,10 @@ describe("Services menu", () => {
     expect(cardNames()).toHaveLength(SERVICES.length);
   });
 
-  it("shows its filters and service names in lowercase", () => {
+  it("shows its filters and treatment names in lowercase", () => {
     openMenu();
 
-    within(screen.getByRole("group", { name: "Filter services" }))
+    within(screen.getByRole("group", { name: "Filter treatments" }))
       .getAllByRole("button")
       .forEach((filter) => expect(filter).toHaveClass("lowercase"));
     within(cardList())
@@ -134,7 +134,7 @@ describe("Services menu", () => {
       .forEach((name) => expect(name).toHaveClass("lowercase"));
   });
 
-  it("links to the full services page, in lowercase like the rest of the menu", () => {
+  it("links to the full treatments page, in lowercase like the rest of the menu", () => {
     openMenu();
 
     const { label, href } = SERVICES_MENU.action;
@@ -200,16 +200,16 @@ describe("Services menu", () => {
       openMenu();
       const list = cardList();
 
-      expect(screen.queryByRole("button", { name: "Next services" })).toBeNull();
+      expect(screen.queryByRole("button", { name: "Next treatments" })).toBeNull();
 
       fakeScroll(list, 0);
-      expect(screen.queryByRole("button", { name: "Previous services" })).toBeNull();
-      fireEvent.click(screen.getByRole("button", { name: "Next services" }));
+      expect(screen.queryByRole("button", { name: "Previous treatments" })).toBeNull();
+      fireEvent.click(screen.getByRole("button", { name: "Next treatments" }));
       expect(scrollBy).toHaveBeenLastCalledWith({ left: 600 });
 
       fakeScroll(list, 1200);
-      expect(screen.queryByRole("button", { name: "Next services" })).toBeNull();
-      fireEvent.click(screen.getByRole("button", { name: "Previous services" }));
+      expect(screen.queryByRole("button", { name: "Next treatments" })).toBeNull();
+      fireEvent.click(screen.getByRole("button", { name: "Previous treatments" }));
       expect(scrollBy).toHaveBeenLastCalledWith({ left: -600 });
     });
   });

@@ -14,6 +14,6 @@ describe("i18n", () => {
 
   it("builds sentences with values in them", () => {
     expect(messages.reviews.summary(4.5, 2)).toBe("4.5 out of 5 · 2 reviews");
-    expect(messages.search.results(1)).toBe("1 service found");
+    expect(messages.search.results(1)).toBe("1 treatment found");
   });
 });

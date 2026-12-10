@@ -1,8 +1,8 @@
 import { SITE_ICONS, SOCIAL_PREVIEW } from "@/config/metadata";
 import { siteConfig } from "@/config/site";
-import { BOOKING_HOURS, OFFER, REGULAR_PRICES, WHATSAPP } from "@/constants/booking";
+import { BOOKING_HOURS, CLINIC, OFFER, REGULAR_PRICES, WHATSAPP } from "@/constants/booking";
 import { HOME_SEO } from "@/constants/seo";
-import { SITE_NAME } from "@/constants/site";
+import { LEGAL_NAME, SITE_NAME } from "@/constants/site";
 import type { BlogPost } from "@/components/blog";
 import type { FaqGroup } from "@/components/faq";
 import { LANGUAGE } from "@/i18n";
@@ -26,24 +26,17 @@ const absolute = (path: string) => new URL(path, siteConfig.url).href;
 const BUSINESS_ID = absolute("/#business");
 const WEBSITE_ID = absolute("/#website");
 
-const UAE = { "@type": "Country", name: "United Arab Emirates" } as const;
-const EVERY_DAY = [
-  "Monday",
-  "Tuesday",
-  "Wednesday",
-  "Thursday",
-  "Friday",
-  "Saturday",
-  "Sunday",
-] as const;
+const AREA_SERVED = { "@type": "City", name: CLINIC.city } as const;
+/** The clinic opens Monday to Saturday; Sunday is closed. */
+const OPEN_DAYS = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"] as const;
 
 const clock = (minutes: number) =>
   `${String(Math.floor(minutes / 60) % 24).padStart(2, "0")}:${String(minutes % 60).padStart(2, "0")}`;
 
-/** "AED 350–800": the cheapest price on offer to the most expensive regular price. */
+/** "£75–250": the cheapest price on offer to the most expensive regular price. */
 function priceRange(now: Date | null): string {
   const prices = Object.values(isOfferActive(now) ? OFFER.prices : REGULAR_PRICES);
-  return `AED ${Math.min(...prices)}–${Math.max(...Object.values(REGULAR_PRICES))}`;
+  return `£${Math.min(...prices)}–${Math.max(...Object.values(REGULAR_PRICES))}`;
 }
 
 export interface Crumb {
@@ -72,9 +65,8 @@ export function pageGraph(trail: readonly Crumb[], ...nodes: readonly object[]) 
 export const HOME_CRUMB: Crumb = { name: SITE_NAME, path: "/" };
 
 /**
- * Restora itself, on every page: a health and beauty business that comes to its clients
- * anywhere in the UAE (so no street address), with its hours, phone and price range; and the
- * website it publishes.
+ * The clinic itself, on every page: a health and beauty business at a fixed address in
+ * Bradford, with its hours, phone and price range; and the website it publishes.
  */
 export function businessGraph(now: Date | null = null) {
   const phone = `+${WHATSAPP.number}`;
@@ -84,27 +76,37 @@ export function businessGraph(now: Date | null = null) {
       {
         "@type": "HealthAndBeautyBusiness",
         "@id": BUSINESS_ID,
-        name: SITE_NAME,
+        name: LEGAL_NAME,
+        alternateName: SITE_NAME,
         url: absolute("/"),
         description: HOME_SEO.description,
         logo: absolute(SITE_ICONS.png[1].url),
         image: absolute(SOCIAL_PREVIEW.url),
         telephone: phone,
+        email: CLINIC.email,
         priceRange: priceRange(now),
-        currenciesAccepted: "AED",
-        areaServed: UAE,
+        currenciesAccepted: "GBP",
+        address: {
+          "@type": "PostalAddress",
+          streetAddress: CLINIC.street,
+          addressLocality: CLINIC.city,
+          postalCode: CLINIC.postcode,
+          addressCountry: CLINIC.countryCode,
+        },
+        hasMap: CLINIC.mapUrl,
+        areaServed: AREA_SERVED,
         openingHoursSpecification: {
           "@type": "OpeningHoursSpecification",
-          dayOfWeek: EVERY_DAY,
+          dayOfWeek: OPEN_DAYS,
           opens: clock(BOOKING_HOURS.first),
-          // Bookings start up to midnight; "23:59" is how schema.org writes "until midnight".
-          closes: "23:59",
+          // The last appointment starts at 19:00; the clinic closes an hour later.
+          closes: clock(BOOKING_HOURS.last + 60),
         },
         contactPoint: {
           "@type": "ContactPoint",
           contactType: "reservations",
           telephone: phone,
-          areaServed: "AE",
+          areaServed: CLINIC.countryCode,
           availableLanguage: ["English"],
         },
       },
@@ -127,12 +129,12 @@ export function serviceNode(service: Service, description: string, now: Date | n
     "@type": "Service",
     "@id": `${url}#service`,
     name: service.name,
-    serviceType: "Massage therapy",
+    serviceType: "Aesthetic medicine",
     description,
     url,
     image: absolute(service.imageSrc),
     provider: { "@id": BUSINESS_ID },
-    areaServed: UAE,
+    areaServed: AREA_SERVED,
     offers: service.durations.flatMap((minutes) => {
       const price = quote(minutes, 1, now);
       return price
@@ -141,7 +143,7 @@ export function serviceNode(service: Service, description: string, now: Date | n
               "@type": "Offer",
               name: `${service.name}, ${minutes} minutes`,
               price: price.perPerson,
-              priceCurrency: "AED",
+              priceCurrency: "GBP",
               availability: "https://schema.org/InStock",
             },
           ]
@@ -163,7 +165,7 @@ export function serviceListNode(services: readonly Service[]) {
   };
 }
 
-/** A blog post, published by Restora. */
+/** A blog post, published by the clinic. */
 export function blogPostingNode(post: BlogPost) {
   const url = absolute(`/blogs/${post.slug}`);
   return {
@@ -177,7 +179,7 @@ export function blogPostingNode(post: BlogPost) {
     mainEntityOfPage: url,
     articleSection: post.category,
     inLanguage: LANGUAGE,
-    author: { "@type": "Organization", name: SITE_NAME, url: absolute("/") },
+    author: { "@type": "Organization", name: LEGAL_NAME, url: absolute("/") },
     publisher: { "@id": BUSINESS_ID },
   };
 }

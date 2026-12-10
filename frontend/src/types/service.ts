@@ -1,5 +1,5 @@
 /** Groups used to filter the services menu. */
-export type ServiceCategory = "relax" | "recover" | "specialty";
+export type ServiceCategory = "face" | "body" | "hair";
 
 /** One treatment on the menu. */
 export interface Service {
@@ -13,7 +13,7 @@ export interface Service {
   readonly imageSrc: string;
   /** What the photo shows, for the service page and image search. */
   readonly imageAlt?: string;
-  /** Bookable lengths in minutes; the first is preselected when booking. */
+  /** Bookable appointment lengths in minutes; the first is preselected when booking. */
   readonly durations: readonly number[]; /** Everyday words people search with (body parts, needs), beyond the name and description. */
   readonly keywords?: readonly string[];
 }
@@ -26,8 +26,6 @@ export interface FeaturedService {
   readonly description: string;
   readonly duration: string;
   readonly href: string;
-  /** Icon shown at rest. */
-  readonly iconSrc: string;
-  /** Photo revealed on hover or focus. */
+  /** Photo filling the card. */
   readonly imageSrc: string;
 }

@@ -57,7 +57,7 @@ describe("favicon and app icons", () => {
   it("describes the installed app with regular and maskable icons", () => {
     const app = manifest();
 
-    expect(app.name).toBe("Restora");
+    expect(app.name).toBe("La Beauté");
     expect(app.icons).toEqual(
       expect.arrayContaining([
         expect.objectContaining({ src: "/icons/icon-192.png", sizes: "192x192" }),
@@ -73,7 +73,7 @@ describe("favicon and app icons", () => {
 });
 
 describe("link previews", () => {
-  const PREVIEW = "/images/social/og-towel.jpg";
+  const PREVIEW = "/images/social/og-la-beaute.jpg";
 
   it("shares a 1200×630 preview image with a description", () => {
     const images = asArray(metadata.openGraph?.images) as {
@@ -83,7 +83,7 @@ describe("link previews", () => {
       alt: string;
     }[];
 
-    expect(metadata.openGraph).toMatchObject({ type: "website", siteName: "Restora" });
+    expect(metadata.openGraph).toMatchObject({ type: "website", siteName: "La Beauté" });
     expect(metadata.openGraph?.description).toEqual(expect.any(String));
     expect(images[0]).toMatchObject({ url: PREVIEW, width: 1200, height: 630 });
     expect(images[0]!.alt).toEqual(expect.any(String));

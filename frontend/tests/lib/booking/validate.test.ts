@@ -3,19 +3,19 @@ import { describe, expect, it } from "vitest";
 import { SERVICES } from "@/constants/services";
 import { BOOKING_LIMITS, validateBooking, type BookingInput } from "@/lib/booking";
 
-const now = new Date("2026-12-08T12:00:00+04:00");
+const now = new Date("2026-12-08T12:00:00Z");
 
 const valid: BookingInput = {
-  service: "sports-recovery",
+  service: "laser-hair-regrowth",
   duration: "60",
   guests: "2",
   date: "2026-12-10",
   time: "18:30",
   name: "  Jane   Doe ",
-  emirate: "Dubai",
-  address: "Dubai Marina, Marina Gate 1, apt 1203",
-  therapist: "Female therapist",
-  notes: "Parking under the building.",
+  appointmentType: "At the clinic, 10 North Parade",
+  address: "Bradford BD1 3HT",
+  clinician: "Female clinician",
+  notes: "I take a blood thinner.",
 };
 
 const check = (changes: Partial<BookingInput>) =>
@@ -27,23 +27,23 @@ describe("validateBooking", () => {
 
     expect(errors).toEqual({});
     expect(booking).toMatchObject({
-      service: { name: "Sports Recovery" },
+      service: { name: "Laser Hair Regrowth" },
       minutes: 60,
       guests: 2,
       date: "2026-12-10",
       time: 18 * 60 + 30,
       name: "Jane Doe",
-      emirate: "Dubai",
-      therapist: "Female therapist",
+      appointmentType: "At the clinic, 10 North Parade",
+      clinician: "Female clinician",
     });
   });
 
-  it("treats the therapist preference and notes as optional", () => {
-    expect(check({ therapist: "", notes: "" }).errors).toEqual({});
+  it("treats the clinician preference and notes as optional", () => {
+    expect(check({ clinician: "", notes: "" }).errors).toEqual({});
   });
 
   it.each<[keyof BookingInput, string]>([
-    ["service", "massage-of-the-day"],
+    ["service", "treatment-of-the-day"],
     ["duration", "75"],
     ["guests", "0"],
     ["guests", "9"],
@@ -53,9 +53,9 @@ describe("validateBooking", () => {
     ["time", ""],
     ["time", "10:15"],
     ["name", "   "],
-    ["emirate", "Muscat"],
+    ["appointmentType", "At your home"],
     ["address", ""],
-    ["therapist", "Anyone at all"],
+    ["clinician", "Anyone at all"],
   ])("rejects %s = %j", (field, value) => {
     const { booking, errors } = check({ [field]: value });
 
@@ -72,7 +72,7 @@ describe("validateBooking", () => {
   });
 
   it("rejects a time that has passed since the page was opened", () => {
-    const late = new Date("2026-12-10T18:00:00+04:00");
+    const late = new Date("2026-12-10T17:00:00Z");
 
     expect(validateBooking(valid, SERVICES, late).errors).toHaveProperty("time");
   });

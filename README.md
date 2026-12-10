@@ -1,6 +1,6 @@
-# Restora
+# La Beauté
 
-Luxury massage and wellness services platform.
+Website for La Beauté Aesthetics, an aesthetic skin, body and hair clinic in Bradford.
 
 This repository is an npm-workspaces monorepo:
 

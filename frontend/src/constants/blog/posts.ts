@@ -3,139 +3,147 @@ import { PHOTOS } from "@/constants/photos";
 
 /**
  * Blog posts, newest first. To publish one, add an entry: it gets its own page at
- * /blogs/<slug> automatically (pre-built at deploy time). Placeholder copy: general wellbeing
- * information, not medical advice.
+ * /blogs/<slug> automatically (pre-built at deploy time). General information about skin
+ * and hair care, not medical advice.
  */
 export const BLOG_POSTS: readonly BlogPost[] = [
   {
-    slug: "how-often-should-you-get-a-massage",
-    title: "How often should you get a massage?",
+    slug: "how-often-should-you-have-a-hydrafacial",
+    title: "How often should you have a HydraFacial?",
     excerpt:
-      "Once a month, once a week or only when you're sore? A simple guide to finding a rhythm that suits your body and your week.",
+      "Once a month, once a season, or only before an event? A simple guide to finding a rhythm that suits your skin.",
     category: "Guides",
     date: "2026-11-20",
     readingMinutes: 4,
-    imageSrc: PHOTOS.swedishRelaxation.src,
-    imageAlt: PHOTOS.swedishRelaxation.alt,
+    imageSrc: PHOTOS.facial.src,
+    imageAlt: PHOTOS.facial.alt,
     sections: [
       {
         paragraphs: [
-          "There's no single right answer: it depends on why you book, how your body feels and how busy your weeks are. These are the rhythms most of our guests settle into.",
+          "There is no single right answer: it depends on what your skin is doing and what you want from the treatment. These are the rhythms most of our clients settle into.",
         ],
       },
       {
-        heading: "For general wellbeing",
+        heading: "For general maintenance",
         paragraphs: [
-          "Every three to four weeks is a good starting point. It's often enough to keep everyday tension from building up, and easy to plan around.",
+          "Every four to six weeks matches the skin's own renewal cycle. It is often enough to keep congestion and dullness from building up, and easy to plan around.",
         ],
       },
       {
-        heading: "For training and recovery",
+        heading: "For acne and congestion",
         paragraphs: [
-          "If you train hard, a focused session every one to two weeks during heavy blocks can help you move well between workouts. Book a day or two after your hardest sessions.",
+          "We usually start closer together, every two to three weeks for the first few sessions, then space them out once the skin has settled.",
         ],
       },
       {
-        heading: "For long-standing tension",
+        heading: "Before an event",
         paragraphs: [
-          "Start with two or three sessions a couple of weeks apart, then space them out as things ease. Your therapist will suggest a plan after your first visit.",
+          "There is no downtime, so a HydraFacial suits the week of a wedding or a shoot. If it is your first one, book it a few days ahead rather than the morning of.",
         ],
       },
     ],
   },
   {
-    slug: "deep-tissue-or-swedish",
-    title: "Deep tissue or Swedish: which is right for you?",
+    slug: "fillers-or-a-non-surgical-facelift",
+    title: "Fillers or a non-surgical facelift?",
     excerpt:
-      "Two of our most popular treatments, and two very different feelings. Here's how to choose between them.",
+      "Two very different answers to the same question. Here is how we decide between them at the consultation.",
     category: "Treatments",
     date: "2026-11-06",
     readingMinutes: 3,
-    imageSrc: PHOTOS.deepTissue.src,
-    imageAlt: PHOTOS.deepTissue.alt,
+    imageSrc: PHOTOS.dermalFillers.src,
+    imageAlt: PHOTOS.dermalFillers.alt,
     sections: [
       {
-        heading: "Choose Swedish Relaxation if…",
+        heading: "Choose dermal fillers if…",
         paragraphs: [
-          "you want to switch off. Long, flowing strokes and light to medium pressure calm the whole body, and it's the perfect first massage.",
+          "one area bothers you: thin lips, flat cheeks, a soft jawline or the lines from nose to mouth. Filler replaces lost volume exactly where it has gone.",
         ],
       },
       {
-        heading: "Choose Deep Tissue if…",
+        heading: "Choose a non-surgical facelift if…",
         paragraphs: [
-          "you have specific knots or tension that keeps coming back. Slower, firmer work reaches deeper layers of muscle; it can feel intense, but never painful.",
+          "it is the whole face that looks tired rather than one feature. The plan combines anti-wrinkle treatment, skin boosters and collagen stimulation, staged across appointments.",
         ],
       },
       {
-        heading: "Still not sure?",
+        heading: "And sometimes, neither",
         paragraphs: [
-          "Our Signature Restora treatment combines both, tailored to how you feel on the day.",
+          "Where skin has loosened significantly, no injectable will lift it, and we will say so. An honest no is part of what a consultation is for.",
         ],
       },
     ],
   },
   {
-    slug: "five-ways-to-recover-after-training",
-    title: "Five simple ways to recover after training",
+    slug: "five-ways-to-protect-your-results",
+    title: "Five simple ways to protect your results",
     excerpt:
-      "Recovery is when the progress happens. Five habits that help your body bounce back between sessions.",
-    category: "Recovery",
+      "Aftercare is where the result is won or lost. Five habits that keep what you have paid for.",
+    category: "Aftercare",
     date: "2026-10-23",
     readingMinutes: 5,
-    imageSrc: PHOTOS.sportsRecovery.src,
-    imageAlt: PHOTOS.sportsRecovery.alt,
+    imageSrc: PHOTOS.skinAssessment.src,
+    imageAlt: PHOTOS.skinAssessment.alt,
     sections: [
       {
-        heading: "1. Drink water",
-        paragraphs: ["Rehydrate through the rest of the day, not just straight after you finish."],
-      },
-      {
-        heading: "2. Keep moving gently",
-        paragraphs: ["An easy walk or light stretching helps stiff muscles loosen up."],
-      },
-      {
-        heading: "3. Sleep well",
-        paragraphs: ["Most repair happens overnight, so protect your sleep after hard sessions."],
-      },
-      {
-        heading: "4. Eat enough",
-        paragraphs: ["A balanced meal with protein and carbohydrates supports recovery."],
-      },
-      {
-        heading: "5. Book a recovery massage",
+        heading: "1. Wear SPF 50 every day",
         paragraphs: [
-          "Focused work on the muscles you train hardest can ease soreness and help you feel ready sooner.",
+          "All year, not just in summer. Nothing undoes pigmentation treatment faster than unprotected sun.",
+        ],
+      },
+      {
+        heading: "2. Leave the area alone",
+        paragraphs: [
+          "No make-up, scrubbing or picking for the rest of the day after treatment, and wash your hands before touching your face.",
+        ],
+      },
+      {
+        heading: "3. Skip the heat",
+        paragraphs: [
+          "No gym, sauna, steam room or hot yoga for 24 to 48 hours. Heat increases swelling and bruising.",
+        ],
+      },
+      {
+        heading: "4. Keep the routine simple",
+        paragraphs: [
+          "Pause retinoids and acid exfoliants for a few days either side of treatment, then reintroduce them one at a time.",
+        ],
+      },
+      {
+        heading: "5. Come to your review",
+        paragraphs: [
+          "The review appointment is where we see how the result settled and adjust the plan. It is included, so use it.",
         ],
       },
     ],
   },
   {
-    slug: "massage-during-pregnancy",
-    title: "Massage during pregnancy: what to know",
+    slug: "hair-thinning-what-to-know",
+    title: "Hair thinning: what to know before you treat it",
     excerpt:
-      "When to book, what happens during a prenatal treatment and how to stay comfortable from the second trimester on.",
-    category: "Wellbeing",
+      "When to act, what laser and micro-needling can realistically do, and the timeline to expect.",
+    category: "Hair",
     date: "2026-10-09",
     readingMinutes: 4,
-    imageSrc: PHOTOS.prenatal.src,
-    imageAlt: PHOTOS.prenatal.alt,
+    imageSrc: PHOTOS.scalpInjection.src,
+    imageAlt: PHOTOS.scalpInjection.alt,
     sections: [
       {
-        heading: "When to book",
+        heading: "Act early",
         paragraphs: [
-          "We welcome guests from the second trimester. If your pregnancy is high-risk, please check with your doctor or midwife first.",
+          "Treatment works on follicles that are thinning, not on ones that are gone. The earlier you start, the more there is to save.",
         ],
       },
       {
-        heading: "What happens",
+        heading: "Rule out the obvious first",
         paragraphs: [
-          "You'll lie on your side, supported by cushions under your bump, back and knees. Pressure stays light to medium and avoids deep work.",
+          "Thyroid problems, iron deficiency, recent illness and some medications all cause hair loss. We check for these before planning anything, and a few cases need a GP rather than a clinic.",
         ],
       },
       {
-        heading: "Tell us how you feel",
+        heading: "Expect months, not weeks",
         paragraphs: [
-          "Let your therapist know how far along you are and about any discomfort. They'll adapt the session as you go.",
+          "Shedding usually slows at two to three months. Visible regrowth takes four to six, because that is simply how fast hair grows. We photograph the same areas each visit so the change can be measured.",
         ],
       },
     ],

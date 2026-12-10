@@ -4,7 +4,7 @@ import { SITE_NAME } from "@/constants/site";
 import { LOCALE } from "@/i18n";
 
 /**
- * Browser and app icons: the logo's "r" on a brand-black tile, stored in `public/icons/`.
+ * Browser and app icons: the brand mark on a dark tile, stored in `public/icons/`.
  * To change them, replace the files keeping the same names and sizes.
  */
 export const SITE_ICONS = {
@@ -26,18 +26,18 @@ export const SITE_ICONS = {
  * X, Slack…). 1200 × 630 is the size every major platform expects.
  */
 export const SOCIAL_PREVIEW = {
-  url: "/images/social/og-towel.jpg",
+  url: "/images/social/og-la-beaute.jpg",
   width: 1200,
   height: 630,
-  alt: `${SITE_NAME}: considered massage and wellness treatments`,
+  alt: `${SITE_NAME}: an aesthetic skin clinic in Bradford`,
 } as const;
 
 /** Preview while coming-soon mode is on: the "Under Development" page. */
 export const COMING_SOON_PREVIEW = {
-  url: "/images/social/og-coming-soon.jpg",
+  url: "/images/social/og-coming-soon-la-beaute.jpg",
   width: 1200,
   height: 630,
-  alt: `${SITE_NAME}: under development, grand-opening offer`,
+  alt: `${SITE_NAME}: under development, new client offer`,
 } as const;
 
 type PreviewImage = typeof SOCIAL_PREVIEW | typeof COMING_SOON_PREVIEW;
@@ -86,8 +86,8 @@ export function socialMetadata({
  * `constants/seo.ts`), its canonical address, and a link preview of its own. `path` is the
  * page's address ("/services/deep-tissue"); `metadataBase` makes it absolute.
  *
- * The canonical address tells search engines which URL to index, so `/book?service=…`, the
- * `restora.ae` redirect and preview deployments all count as this one page.
+ * The canonical address tells search engines which URL to index, so `/book?service=…` and
+ * preview deployments all count as this one page.
  */
 export function pageMetadata({
   title,
@@ -99,7 +99,7 @@ export function pageMetadata({
   readonly title: string;
   readonly description: string;
   readonly path: string;
-  /** Use `title` as is, without the layout's " | Restora" (the home page). */
+  /** Use `title` as is, without the layout's " | La Beauté" (the home page). */
   readonly absoluteTitle?: boolean;
   readonly article?: { readonly publishedTime: string };
 }): Metadata {

@@ -2,7 +2,7 @@ import Image from "next/image";
 
 import { OFFER } from "@/constants/booking";
 import { messages } from "@/i18n";
-import { formatAed, formatBookingDate, formatTime, parseTime, quote } from "@/lib/booking";
+import { formatGbp, formatBookingDate, formatTime, parseTime, quote } from "@/lib/booking";
 import type { Service } from "@/types/service";
 
 import { PriceTag } from "./price-tag";
@@ -71,7 +71,7 @@ export function BookingQuote({ service, minutes, guests, date, time, now }: Book
           </p>
           {price && price.saving > 0 && (
             <p className="mt-1 text-right text-xs text-brand-black/70">
-              {messages.booking.youSave(formatAed(price.saving))} · {OFFER.name},{" "}
+              {messages.booking.youSave(formatGbp(price.saving))} · {OFFER.name},{" "}
               {OFFER.note.toLowerCase()}
             </p>
           )}

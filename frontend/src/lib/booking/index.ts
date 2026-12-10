@@ -1,10 +1,10 @@
 /**
  * Booking: when treatments can start, what they cost, checking what a visitor chose and typed,
- * and writing it up as a WhatsApp message to Restora. Nothing here stores or sends data; the
+ * and writing it up as a WhatsApp message to the clinic. Nothing here stores or sends data; the
  * visitor sends the message from their own WhatsApp.
  */
 export { bookingMessage, bookingReference, whatsappLink } from "./message";
-export { formatAed, isOfferActive, quote, type Quote } from "./pricing";
+export { formatGbp, isOfferActive, quote, type Quote } from "./pricing";
 export {
   addDays,
   bookableDates,
@@ -16,8 +16,8 @@ export {
   parseTime,
   startTimes,
   timeParam,
-  uaeClock,
-  type UaeClock,
+  clinicClock,
+  type ClinicClock,
 } from "./schedule";
 export {
   findService,

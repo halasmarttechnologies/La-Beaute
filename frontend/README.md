@@ -1,6 +1,6 @@
-# Restora — Frontend
+# La Beauté — Frontend
 
-Next.js 16 (App Router) website for Restora, written in TypeScript and styled with
+Next.js 16 (App Router) website for La Beauté, written in TypeScript and styled with
 Tailwind CSS v4.
 
 ## Scripts

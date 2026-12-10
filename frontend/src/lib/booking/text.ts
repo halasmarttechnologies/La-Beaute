@@ -1,6 +1,6 @@
 /**
  * Cleaning for text a visitor types into the booking form before it goes into the WhatsApp
- * message. The message is read by Restora's team, so nothing typed may pass for the message's
+ * message. The message is read by the clinic's team, so nothing typed may pass for the message's
  * own lines or hide what it says.
  */
 

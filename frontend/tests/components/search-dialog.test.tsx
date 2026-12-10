@@ -7,9 +7,9 @@ import { SERVICES } from "@/constants/services";
 const openSearch = () => {
   render(<Navbar />);
   fireEvent.click(screen.getByRole("button", { name: "Search" }));
-  return screen.getByRole("dialog", { name: "Search services" });
+  return screen.getByRole("dialog", { name: "Search treatments" });
 };
-const input = () => screen.getByRole("searchbox", { name: "Search services" });
+const input = () => screen.getByRole("searchbox", { name: "Search treatments" });
 const resultNames = (dialog: HTMLElement) =>
   within(dialog)
     .queryAllByRole("link")
@@ -48,21 +48,21 @@ describe("Search", () => {
   it("filters services as you type and links to each result", () => {
     const dialog = openSearch();
 
-    fireEvent.change(input(), { target: { value: "pregnancy" } });
+    fireEvent.change(input(), { target: { value: "melasma" } });
 
-    expect(resultNames(dialog)).toEqual(["Prenatal"]);
-    expect(within(dialog).getByRole("status")).toHaveTextContent("1 service found");
-    expect(within(dialog).getByRole("link", { name: /Prenatal/ })).toHaveAttribute(
+    expect(resultNames(dialog)).toEqual(["Skin Pigmentation"]);
+    expect(within(dialog).getByRole("status")).toHaveTextContent("1 treatment found");
+    expect(within(dialog).getByRole("link", { name: /Skin Pigmentation/ })).toHaveAttribute(
       "href",
-      "/services/prenatal",
+      "/services/skin-pigmentation",
     );
   });
 
   it.each([
-    ["back", "Deep Tissue"],
-    ["feet", "Reflexology"],
-    ["pregnant", "Prenatal"],
-    ["stress", "Swedish Relaxation"],
+    ["lips", "Dermal Fillers"],
+    ["double chin", "Fat Dissolving"],
+    ["hair loss", "Laser Hair Regrowth"],
+    ["acne", "HydraFacial"],
   ])("finds services by everyday words: %s", (word, expected) => {
     const dialog = openSearch();
 
@@ -71,13 +71,13 @@ describe("Search", () => {
     expect(resultNames(dialog)).toContain(expected);
   });
 
-  it("says when nothing matches and points to all services", () => {
+  it("says when nothing matches and points to all treatments", () => {
     const dialog = openSearch();
 
     fireEvent.change(input(), { target: { value: "zzz" } });
 
-    expect(within(dialog).getByRole("status")).toHaveTextContent("No services match “zzz”.");
-    expect(within(dialog).getByRole("link", { name: "Browse all services" })).toHaveAttribute(
+    expect(within(dialog).getByRole("status")).toHaveTextContent("No treatments match “zzz”.");
+    expect(within(dialog).getByRole("link", { name: "Browse all treatments" })).toHaveAttribute(
       "href",
       "/services",
     );
@@ -89,7 +89,7 @@ describe("Search", () => {
     expect(dialog).not.toHaveAttribute("open");
 
     fireEvent.click(screen.getByRole("button", { name: "Search" }));
-    fireEvent.click(within(dialog).getByRole("link", { name: /Deep Tissue/ }));
+    fireEvent.click(within(dialog).getByRole("link", { name: /HydraFacial/ }));
     expect(dialog).not.toHaveAttribute("open");
   });
 });

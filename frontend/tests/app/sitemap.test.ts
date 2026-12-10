@@ -35,10 +35,10 @@ describe("sitemap.xml", () => {
   });
 
   it("names each treatment's photo, for image search", () => {
-    const deepTissue = sitemap().find(({ url }) => url.endsWith("/services/deep-tissue"));
+    const hydrafacial = sitemap().find(({ url }) => url.endsWith("/services/hydrafacial"));
 
-    expect(deepTissue?.images).toEqual([
-      new URL(SERVICES.find(({ name }) => name === "Deep Tissue")!.imageSrc, siteConfig.url).href,
+    expect(hydrafacial?.images).toEqual([
+      new URL(SERVICES.find(({ name }) => name === "HydraFacial")!.imageSrc, siteConfig.url).href,
     ]);
   });
 

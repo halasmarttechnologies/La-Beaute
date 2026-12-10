@@ -6,15 +6,15 @@ describe("resolveSiteUrl", () => {
   it("prefers an explicitly configured site URL", () => {
     expect(
       resolveSiteUrl({
-        NEXT_PUBLIC_SITE_URL: "https://www.restora.example",
-        VERCEL_PROJECT_PRODUCTION_URL: "restora.vercel.app",
+        NEXT_PUBLIC_SITE_URL: "https://www.la-beaute.example",
+        VERCEL_PROJECT_PRODUCTION_URL: "la-beaute.vercel.app",
       }),
-    ).toBe("https://www.restora.example");
+    ).toBe("https://www.la-beaute.example");
   });
 
   it("falls back to the Vercel production domain over HTTPS", () => {
-    expect(resolveSiteUrl({ VERCEL_PROJECT_PRODUCTION_URL: "restora.vercel.app" })).toBe(
-      "https://restora.vercel.app",
+    expect(resolveSiteUrl({ VERCEL_PROJECT_PRODUCTION_URL: "la-beaute.vercel.app" })).toBe(
+      "https://la-beaute.vercel.app",
     );
   });
 

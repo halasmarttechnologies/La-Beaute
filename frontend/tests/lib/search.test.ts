@@ -14,10 +14,10 @@ const service = (name: string, description: string, category: Service["category"
 });
 
 const SERVICES = [
-  service("Deep Tissue", "Slow pressure for knots and back tension.", "recover"),
-  service("Swedish Relaxation", "Long strokes that calm the nervous system.", "relax"),
-  service("Prenatal", "Gentle session for expecting mothers during pregnancy.", "specialty"),
-  service("Sports Recovery", "Mobility work and faster recovery.", "recover"),
+  service("HydraFacial", "Cleansing and hydration for congested skin.", "face"),
+  service("Dermal Fillers", "Volume for the lips, cheeks and jawline.", "face"),
+  service("Fat Dissolving", "Injectable lipolysis, often paired with filler.", "body"),
+  service("Laser Hair Regrowth", "Scalp therapy for thinning hair.", "hair"),
 ];
 
 const names = (query: string) => searchServices(SERVICES, query).map(({ name }) => name);
@@ -29,24 +29,24 @@ describe("searchServices", () => {
   });
 
   it("matches names regardless of case", () => {
-    expect(names("DEEP")).toEqual(["Deep Tissue"]);
+    expect(names("HYDRA")).toEqual(["HydraFacial"]);
   });
 
   it("matches words in the description", () => {
-    expect(names("pregnancy")).toEqual(["Prenatal"]);
+    expect(names("lipolysis")).toEqual(["Fat Dissolving"]);
   });
 
   it("matches the category", () => {
-    expect(names("relax")).toEqual(["Swedish Relaxation"]);
+    expect(names("hair")).toEqual(["Laser Hair Regrowth"]);
   });
 
   it("requires every word to match", () => {
-    expect(names("back pressure")).toEqual(["Deep Tissue"]);
-    expect(names("back calm")).toEqual([]);
+    expect(names("lips jawline")).toEqual(["Dermal Fillers"]);
+    expect(names("lips scalp")).toEqual([]);
   });
 
   it("ignores accents and punctuation", () => {
-    expect(names("prénatal!")).toEqual(["Prenatal"]);
+    expect(names("hydrafàcial!")).toEqual(["HydraFacial"]);
   });
 
   it("matches the search keywords people use (body parts, needs)", () => {
@@ -55,11 +55,11 @@ describe("searchServices", () => {
       ...SERVICES.slice(1),
     ];
 
-    expect(searchServices(withKeywords, "neck").map(({ name }) => name)).toEqual(["Deep Tissue"]);
+    expect(searchServices(withKeywords, "neck").map(({ name }) => name)).toEqual(["HydraFacial"]);
   });
 
   it("lists name matches before description matches", () => {
-    // "recovery" is in Sports Recovery's name and only in its description elsewhere.
-    expect(names("recover")[0]).toBe("Sports Recovery");
+    // "filler" is in Dermal Fillers' name and only in another treatment's description.
+    expect(names("filler")[0]).toBe("Dermal Fillers");
   });
 });

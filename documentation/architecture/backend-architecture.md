@@ -18,7 +18,7 @@ backend/src/
 ├── app.ts          Composition root: createApp(env) → { config }
 ├── config/         env.ts validates process.env into a typed AppConfig
 ├── errors/         AppError base class + ConfigurationError
-├── modules/        Feature modules (bookings, therapists, …), future
+├── modules/        Feature modules (bookings, treatments, …), future
 ├── middleware/     Transport middleware, future
 ├── services/       Business logic, future
 ├── repositories/   Data access, future

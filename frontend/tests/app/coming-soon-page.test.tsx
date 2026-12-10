@@ -27,14 +27,14 @@ describe("Coming-soon page", () => {
     expect(screen.queryByRole("contentinfo")).toBeNull();
   });
 
-  it("shows the grand-opening offer and every price", () => {
+  it("shows the new client offer and every price", () => {
     render(<ComingSoonPage />);
 
     const offer = screen.getByRole("region", { name: COMING_SOON.offer.heading });
     COMING_SOON.offer.prices.forEach(({ minutes, price, was }) => {
       const tile = within(offer).getByText(`${minutes} minutes`).closest("li")!;
       expect(within(tile).getByText(String(price))).toBeInTheDocument();
-      expect(within(tile).getByText(`AED ${was}`).tagName).toBe("S");
+      expect(within(tile).getByText(`£${was}`).tagName).toBe("S");
     });
   });
 
@@ -51,9 +51,9 @@ describe("Coming-soon page", () => {
   it("lets customers book on WhatsApp and shows the hours", () => {
     render(<ComingSoonPage />);
 
-    expect(screen.getByRole("link", { name: /\+971 55 968 5833/ })).toHaveAttribute(
+    expect(screen.getByRole("link", { name: /\+44 7894 428853/ })).toHaveAttribute(
       "href",
-      "https://wa.me/971559685833",
+      "https://wa.me/447894428853",
     );
     COMING_SOON.contact.hours.forEach((line) => expect(screen.getByText(line)).toBeInTheDocument());
   });
@@ -63,7 +63,7 @@ describe("Coming-soon page", () => {
   });
 
   describe("link preview (while coming-soon mode is on)", () => {
-    const PREVIEW = "/images/social/og-coming-soon.jpg";
+    const PREVIEW = "/images/social/og-coming-soon-la-beaute.jpg";
     const images = () =>
       (metadata.openGraph?.images ?? []) as unknown as {
         url: string;
@@ -79,8 +79,8 @@ describe("Coming-soon page", () => {
     });
 
     it("keeps the site details and mentions the opening offer", () => {
-      expect(metadata.openGraph).toMatchObject({ type: "website", siteName: "Restora" });
-      expect(metadata.openGraph?.description).toContain("AED 350");
+      expect(metadata.openGraph).toMatchObject({ type: "website", siteName: "La Beauté" });
+      expect(metadata.openGraph?.description).toContain("£145");
       expect(metadata.twitter).toMatchObject({ card: "summary_large_image" });
       expect(JSON.stringify(metadata.twitter)).toContain(PREVIEW);
     });

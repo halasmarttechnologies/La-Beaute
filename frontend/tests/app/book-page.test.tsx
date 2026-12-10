@@ -14,11 +14,11 @@ vi.mock("next/navigation", async (importOriginal) => ({
   useSearchParams: () => query,
 }));
 
-/** A Tuesday at noon in the UAE. */
-const NOW = new Date("2026-12-08T12:00:00+04:00");
-const FROM_SERVICE_PAGE = "service=sports-recovery&duration=90&date=2026-12-10&time=18:30";
+/** A Tuesday at noon at the clinic. */
+const NOW = new Date("2026-12-08T12:00:00Z");
+const FROM_SERVICE_PAGE = "service=laser-hair-regrowth&duration=60&date=2026-12-10&time=18:30";
 
-const form = () => screen.getByRole("form", { name: "Book a treatment" });
+const form = () => screen.getByRole("form", { name: "Book a consultation" });
 const field = (role: "combobox" | "textbox", name: string) =>
   within(form()).getByRole(role, { name });
 const type = (name: string, value: string) =>
@@ -30,8 +30,8 @@ const quote = () => screen.getByRole("region", { name: "Your booking" });
 
 function fillDetails() {
   type("Your name", "Jane Doe");
-  choose("Emirate", "Dubai");
-  type("Area, building and flat or villa", "Marina Gate 1, apt 1203");
+  choose("Appointment type", "At the clinic, 10 North Parade");
+  type("Your town or postcode", "Bradford BD1 3HT");
 }
 
 describe("Book page", () => {
@@ -54,9 +54,9 @@ describe("Book page", () => {
 
     const main = screen.getByRole("main");
     expect(
-      within(main).getByRole("heading", { level: 1, name: "book a treatment" }),
+      within(main).getByRole("heading", { level: 1, name: "book a consultation" }),
     ).toBeInTheDocument();
-    expect(within(main).getByRole("form", { name: "Book a treatment" })).toBeInTheDocument();
+    expect(within(main).getByRole("form", { name: "Book a consultation" })).toBeInTheDocument();
     expect(metadata.title).toBe(PAGE_SEO.book.title);
   });
 
@@ -64,12 +64,12 @@ describe("Book page", () => {
     query = new URLSearchParams(FROM_SERVICE_PAGE);
     renderPage(<BookPage />);
 
-    expect(field("combobox", "Treatment")).toHaveValue("sports-recovery");
-    expect(within(form()).getByRole("radio", { name: "90 min" })).toBeChecked();
+    expect(field("combobox", "Treatment")).toHaveValue("laser-hair-regrowth");
+    expect(within(form()).getByRole("radio", { name: "60 min" })).toBeChecked();
     expect(within(form()).getByRole("radio", { name: "Thursday, 10 December 2026" })).toBeChecked();
     expect(field("combobox", "Time")).toHaveValue("18:30");
     expect(quote()).toHaveTextContent("Thursday, 10 December 2026, 6:30 pm");
-    expect(quote()).toHaveTextContent("AED 540");
+    expect(quote()).toHaveTextContent("£145");
   });
 
   it("ignores an unknown treatment and a date that has passed", () => {
@@ -86,8 +86,8 @@ describe("Book page", () => {
 
     choose("People", "2");
 
-    expect(quote()).toHaveTextContent("AED 1,080");
-    expect(quote()).toHaveTextContent("You save AED 300");
+    expect(quote()).toHaveTextContent("£290");
+    expect(quote()).toHaveTextContent("You save £70");
   });
 
   it("explains what's missing and opens nothing until the booking is complete", () => {
@@ -104,7 +104,7 @@ describe("Book page", () => {
     expect(open).not.toHaveBeenCalled();
   });
 
-  it("opens WhatsApp to Restora with the whole booking written out", () => {
+  it("opens WhatsApp to the clinic with the whole booking written out", () => {
     query = new URLSearchParams(FROM_SERVICE_PAGE);
     renderPage(<BookPage />);
 
@@ -119,12 +119,12 @@ describe("Book page", () => {
     expect(features).toContain("noopener");
 
     const message = link.searchParams.get("text");
-    expect(message).toContain("*Treatment:* Sports Recovery");
+    expect(message).toContain("*Treatment:* Laser Hair Regrowth");
     expect(message).toContain("*Date:* Thursday, 10 December 2026");
-    expect(message).toContain("*Time:* 6:30 pm (UAE time)");
-    expect(message).toContain("*Quote:* AED 540 (grand opening price; usually AED 690)");
+    expect(message).toContain("*Time:* 6:30 pm (UK time)");
+    expect(message).toContain("*Quote:* £145 (new client price; usually £180)");
     expect(message).toContain("*Name:* Jane Doe");
-    expect(message).toContain("*Location:* Marina Gate 1, apt 1203, Dubai");
+    expect(message).toContain("*Location:* At the clinic, 10 North Parade · Bradford BD1 3HT");
   });
 
   it("confirms, with the reference and a link to open WhatsApp again", () => {
@@ -135,8 +135,8 @@ describe("Book page", () => {
     submit();
 
     const sent = screen.getByRole("region", { name: /tap send in WhatsApp/ });
-    expect(within(sent).getByText(/^RST-[2-9A-HJKMNP-Z]{6}$/).parentElement).toHaveTextContent(
-      /^Booking reference RST-/,
+    expect(within(sent).getByText(/^LB-[2-9A-HJKMNP-Z]{6}$/).parentElement).toHaveTextContent(
+      /^Booking reference LB-/,
     );
     expect(within(sent).getByRole("link", { name: "Open WhatsApp" })).toHaveAttribute(
       "href",

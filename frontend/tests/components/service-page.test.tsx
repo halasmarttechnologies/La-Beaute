@@ -8,7 +8,7 @@ const service = (name: string, slug: string): Service => ({
   code: "T—09",
   name,
   description: `${name} description.`,
-  category: "relax",
+  category: "face",
   href: `/services/${slug}`,
   imageSrc: `/images/${slug}.webp`,
   durations: [60, 90],
@@ -22,13 +22,13 @@ const REVIEWS = [
 const content: ServicePageProps = {
   slug: "test-massage",
   service: service("Test Massage", "test-massage"),
-  tagline: "Calm, tested, RESTORATIVE.",
+  tagline: "Clear, tested, RESTORATIVE.",
   specs: [
-    { label: "Duration", value: "60 or 90 minutes" },
-    { label: "Pressure", value: "Medium" },
+    { label: "Appointment length", value: "60 or 90 minutes" },
+    { label: "Comfort", value: "No downtime" },
     { label: "Best for", value: "Busy weeks" },
   ],
-  included: ["A short consultation", "Warm plant-based oils"],
+  included: ["A full consultation", "Written aftercare"],
   outcomes: { heading: "how you'll feel", words: ["looser", "lighter", "calmer"] },
   steps: {
     heading: "your session",
@@ -50,7 +50,7 @@ const content: ServicePageProps = {
     services: [service("Other Massage", "other-massage")],
   },
   gallery: {
-    heading: "felt by you",
+    heading: "seen at the clinic",
     action: { label: "Find us on social", href: "https://www.instagram.com/" },
     items: [{ type: "image", src: "/images/gallery.webp", alt: "A relaxed client" }],
   },
@@ -83,7 +83,7 @@ describe("ServicePage", () => {
       const hero = region("Test Massage");
       // Duration is already shown under the name, so the facts skip it.
       expect(within(hero).queryByText("60 or 90 minutes")).toBeNull();
-      expect(within(hero).getByText("Pressure").tagName).toBe("DT");
+      expect(within(hero).getByText("Comfort").tagName).toBe("DT");
       expect(within(hero).getByText("Busy weeks").tagName).toBe("DD");
       const included = within(hero).getByRole("list", { name: "What's included" });
       content.included.forEach((item) => expect(within(included).getByText(item)).toBeTruthy());
@@ -134,7 +134,7 @@ describe("ServicePage", () => {
         "test-massage",
       );
 
-      const group = within(form).getByRole("group", { name: "Duration" });
+      const group = within(form).getByRole("group", { name: "Appointment length" });
       const [sixty, ninety] = within(group).getAllByRole("radio");
       expect(sixty).toHaveAccessibleName("60 min");
       expect(sixty).toBeChecked();
@@ -155,13 +155,13 @@ describe("ServicePage", () => {
 
       const form = screen.getByRole("form", { name: "Book Test Massage" });
       expect(within(form).getByRole("radio", { name: "60 min" })).toHaveAccessibleDescription(
-        "AED 350, Usually AED 450 per person",
+        "£145, Usually £180 per person",
       );
     });
 
     it("sends the chosen date and time on to /book", () => {
       vi.useFakeTimers({ toFake: ["Date"] });
-      vi.setSystemTime(new Date("2026-12-08T12:00:00+04:00"));
+      vi.setSystemTime(new Date("2026-12-08T12:00:00Z"));
       render(<ServicePage {...content} />);
 
       const form = screen.getByRole("form", { name: "Book Test Massage" });
@@ -179,9 +179,9 @@ describe("ServicePage", () => {
       });
     });
 
-    it("offers today only from two hours ahead, in UAE time", () => {
+    it("offers today only from two hours ahead, in clinic time", () => {
       vi.useFakeTimers({ toFake: ["Date"] });
-      vi.setSystemTime(new Date("2026-12-08T13:10:00+04:00"));
+      vi.setSystemTime(new Date("2026-12-08T13:10:00Z"));
       render(<ServicePage {...content} />);
 
       const form = screen.getByRole("form", { name: "Book Test Massage" });
@@ -191,7 +191,7 @@ describe("ServicePage", () => {
         "option",
       );
       expect(options[1]).toHaveTextContent("3:30 pm");
-      expect(options.at(-1)).toHaveTextContent("Midnight");
+      expect(options.at(-1)).toHaveTextContent("7:00 pm");
     });
   });
 
@@ -199,7 +199,7 @@ describe("ServicePage", () => {
     render(<ServicePage {...content} />);
 
     expect(
-      within(region("felt by you")).getByRole("img", { name: "A relaxed client" }),
+      within(region("seen at the clinic")).getByRole("img", { name: "A relaxed client" }),
     ).toBeTruthy();
   });
 

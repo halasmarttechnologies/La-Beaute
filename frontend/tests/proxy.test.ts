@@ -13,7 +13,7 @@ import nextConfig from "../next.config";
 
 const KEY = "a-long-secret-preview-key";
 const request = (path: string, cookie?: string) =>
-  new NextRequest(`https://restora.ae${path}`, cookie ? { headers: { cookie } } : undefined);
+  new NextRequest(`https://la-beaute.co.uk${path}`, cookie ? { headers: { cookie } } : undefined);
 
 describe("proxy (coming-soon mode)", () => {
   afterEach(() => vi.unstubAllEnvs());
@@ -36,7 +36,7 @@ describe("proxy (coming-soon mode)", () => {
     expect(unstable_doesMiddlewareMatch({ config, nextConfig, url })).toBe(true);
   });
 
-  it.each(["/", "/about", "/services/deep-tissue"])(
+  it.each(["/", "/about", "/services/hydrafacial"])(
     "serves the live site at %s, because the site has launched",
     (path) => {
       const response = proxy(request(path));
@@ -52,13 +52,15 @@ describe("proxy (coming-soon mode)", () => {
     const response = proxy(request("/"));
 
     expect(isRewrite(response)).toBe(true);
-    expect(getRewrittenUrl(response)).toBe("https://restora.ae/coming-soon");
+    expect(getRewrittenUrl(response)).toBe("https://la-beaute.co.uk/coming-soon");
   });
 
   it("sends every other page to the home address", () => {
     comingSoonOn();
 
-    expect(getRedirectUrl(proxy(request("/services/deep-tissue")))).toBe("https://restora.ae/");
+    expect(getRedirectUrl(proxy(request("/services/hydrafacial")))).toBe(
+      "https://la-beaute.co.uk/",
+    );
   });
 
   it("starts a preview with the key: sets a private cookie and drops the key from the address", () => {
@@ -67,9 +69,9 @@ describe("proxy (coming-soon mode)", () => {
 
     const response = proxy(request(`/about?preview=${KEY}`));
 
-    expect(getRedirectUrl(response)).toBe("https://restora.ae/about");
+    expect(getRedirectUrl(response)).toBe("https://la-beaute.co.uk/about");
     const cookie = response.headers.get("set-cookie") ?? "";
-    expect(cookie).toContain("restora_preview=");
+    expect(cookie).toContain("la_beaute_preview=");
     expect(cookie.toLowerCase()).toContain("httponly");
     expect(cookie.toLowerCase()).toContain("samesite=lax");
   });
@@ -78,7 +80,7 @@ describe("proxy (coming-soon mode)", () => {
     comingSoonOn();
     vi.stubEnv("PREVIEW_KEY", KEY);
 
-    const response = proxy(request("/about", `restora_preview=${KEY}`));
+    const response = proxy(request("/about", `la_beaute_preview=${KEY}`));
     expect(isRewrite(response)).toBe(false);
     expect(getRedirectUrl(response)).toBeNull();
   });
@@ -87,10 +89,10 @@ describe("proxy (coming-soon mode)", () => {
     comingSoonOn();
     vi.stubEnv("PREVIEW_KEY", KEY);
 
-    const response = proxy(request("/?preview=off", `restora_preview=${KEY}`));
-    expect(getRedirectUrl(response)).toBe("https://restora.ae/");
+    const response = proxy(request("/?preview=off", `la_beaute_preview=${KEY}`));
+    expect(getRedirectUrl(response)).toBe("https://la-beaute.co.uk/");
     expect(response.headers.get("set-cookie")).toMatch(
-      /restora_preview=;|Max-Age=0|Expires=Thu, 01 Jan 1970/i,
+      /la_beaute_preview=;|Max-Age=0|Expires=Thu, 01 Jan 1970/i,
     );
   });
 });

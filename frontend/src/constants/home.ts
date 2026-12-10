@@ -2,63 +2,64 @@ import type { BrandStoryProps } from "@/components/brand-story";
 import type { EditorialProps } from "@/components/editorial";
 import type { FeatureBannerProps } from "@/components/feature-banner";
 import type { HeroProps } from "@/components/hero";
+import { SOCIAL_LINKS } from "@/constants/booking";
 import { PHOTOS } from "@/constants/photos";
 import { SITE_NAME } from "@/constants/site";
 import { VIDEOS } from "@/constants/videos";
 
 /** Approved brand copy. */
 export const HOME_HERO: HeroProps = {
-  eyebrow: "Premium home massage in Dubai",
-  heading: "Luxury Massage in Dubai, Delivered to Your Door",
+  eyebrow: "Aesthetic skin clinic in Bradford",
+  heading: "Professional Aesthetic Skin Clinic in Bradford",
   action: { label: "Explore the treatments", href: "/services" },
   video: VIDEOS.hero,
 };
 
 export const HOME_FEATURE_BANNER: FeatureBannerProps = {
-  heading: "experience luxury home massage in dubai",
-  body: "Travelling to a spa or wellness centre can take time away from your schedule. Restora offers a convenient alternative by bringing a luxury spa experience directly to your home.",
-  action: { label: "Book your session", href: "/book" },
-  imageSrc: PHOTOS.signatureRestora.src,
+  heading: "advanced skin care you can trust",
+  body: "Non-surgical treatments for skin, body and hair: anti-wrinkle, dermal fillers, pigmentation correction and hair restoration. Honest advice, safe procedures and results that reflect you, every step guided by experience and care.",
+  action: { label: "Book a consultation", href: "/book" },
+  imageSrc: PHOTOS.skinAssessment.src,
 };
 
 /** Photographs come from the shared library in `constants/photos.ts`. */
 export const HOME_EDITORIAL: EditorialProps = {
   carousel: {
     heading: "Other treatments",
-    imageSrc: PHOTOS.warmOil.src,
+    imageSrc: PHOTOS.treatmentRoom.src,
     slides: [
       {
-        name: "Prenatal",
-        description: "A gentle, carefully positioned session for expecting mothers",
-        imageSrc: PHOTOS.prenatal.src,
-        action: { label: "View treatment", href: "/services/prenatal" },
+        name: "Skin Pigmentation",
+        description: "A graded course for melasma, sun damage and post-acne marks",
+        imageSrc: PHOTOS.skinPigmentation.src,
+        action: { label: "View treatment", href: "/services/skin-pigmentation" },
       },
       {
-        name: "Signature Restora",
-        description: "A blend of deep tissue and relaxation techniques, tailored to your body",
-        imageSrc: PHOTOS.signatureRestora.src,
-        action: { label: "View treatment", href: "/services/signature-restora" },
+        name: "Non-Surgical Facelift",
+        description: "Anti-wrinkle work, skin boosters and collagen stimulation in one plan",
+        imageSrc: PHOTOS.nonSurgicalFacelift.src,
+        action: { label: "View treatment", href: "/services/non-surgical-facelift" },
       },
       {
-        name: "Reflexology",
-        description: "Pressure-point work on the feet, hands and ears to release tension",
-        imageSrc: PHOTOS.reflexology.src,
-        action: { label: "View treatment", href: "/services/reflexology" },
+        name: "Fat Dissolving",
+        description: "Injectable lipolysis for small, stubborn pockets such as a double chin",
+        imageSrc: PHOTOS.fatDissolving.src,
+        action: { label: "View treatment", href: "/services/fat-dissolving" },
       },
     ],
   },
   stories: [
     {
-      heading: "relax, recharge and restore your wellbeing",
-      body: "Busy schedules, long working hours and everyday responsibilities can make it difficult to find time for yourself. A relaxation massage in Dubai offers an opportunity to step away from daily activities and enjoy some personal time.",
-      imageSrc: PHOTOS.towel.src,
+      heading: "tailored treatments for skin and hair that work",
+      body: "Whether you want to soften fine lines, restore volume to the lips, treat uneven pigment or regrow thinning hair, every plan is built around your face, your skin and the result you actually want. Natural-looking, and never more than you need.",
+      imageSrc: PHOTOS.consultation.src,
       action: { label: "Choose your treatment", href: "/services" },
     },
     {
-      heading: "professional massage services at your doorstep",
-      body: "Instead of planning a trip to a spa, you can book a preferred treatment and arrange an appointment at your location. Our mobile massage services are available for apartments, villas, townhouses and penthouses.",
-      imageSrc: PHOTOS.headAndFace.src,
-      action: { label: "Arrange your appointment", href: "/book" },
+      heading: "a consultation before any treatment",
+      body: "Nothing is treated on the day you ask for it without being assessed first. Your clinician examines the area, explains the options and gives you a written, costed plan, including the option of doing nothing at all.",
+      imageSrc: PHOTOS.afterGlow.src,
+      action: { label: "Book your consultation", href: "/book" },
     },
   ],
 };
@@ -67,94 +68,98 @@ export const HOME_EDITORIAL: EditorialProps = {
 export const HOME_BRAND_STORY: BrandStoryProps = {
   gallery: {
     heading: `you + ${SITE_NAME}`,
-    action: { label: "Find us on social", href: "https://www.instagram.com/" },
+    action: { label: "Find us on social", href: SOCIAL_LINKS[0].href },
     // Videos and photos alternate, opening and closing on a video.
     items: [
-      { type: "video", video: VIDEOS.galleryRobe, alt: "A woman wearing a white Restora robe" },
-      {
-        type: "image",
-        src: PHOTOS.deepTissue.src,
-        alt: "A therapist working along a client's back with their forearm",
-      },
       {
         type: "video",
         video: VIDEOS.galleryCityView,
-        alt: "A therapist massaging a client's legs beside a window over the city",
+        alt: "A practitioner treating a client beside a window over the city",
       },
       {
         type: "image",
-        src: PHOTOS.towel.src,
-        alt: "A folded Restora towel with the name embroidered in black",
+        src: PHOTOS.facial.src,
+        alt: PHOTOS.facial.alt,
       },
       {
         type: "video",
         video: VIDEOS.galleryTerrace,
-        alt: "Therapists giving massages side by side on a terrace above the city",
+        alt: "Two clients being treated side by side",
       },
       {
         type: "image",
-        src: PHOTOS.reflexology.src,
-        alt: "Close-up of a foot massage, thumbs pressing into the sole",
+        src: PHOTOS.scalpAnalysis.src,
+        alt: PHOTOS.scalpAnalysis.alt,
       },
       {
         type: "video",
         video: VIDEOS.galleryLegCloseUp,
-        alt: "Close-up of a therapist's hands working along an oiled leg",
+        alt: "Close-up of a practitioner's hands at work",
       },
       {
         type: "image",
-        src: PHOTOS.sportsRecovery.src,
-        alt: "A therapist guiding a client through an assisted stretch",
+        src: PHOTOS.plasmaTreatment.src,
+        alt: PHOTOS.plasmaTreatment.alt,
       },
       {
         type: "video",
         video: VIDEOS.galleryCityView,
-        alt: "A therapist massaging a client's legs beside a window over the city",
+        alt: "A practitioner treating a client beside a window over the city",
       },
       {
         type: "image",
-        src: PHOTOS.handsAndWrists.src,
-        alt: "A therapist massaging a client's hands over a Restora towel",
+        src: PHOTOS.scalpTreatment.src,
+        alt: PHOTOS.scalpTreatment.alt,
       },
       {
         type: "video",
-        video: VIDEOS.galleryTable,
-        alt: "A massage table dressed in a Restora towel",
+        video: VIDEOS.galleryTerrace,
+        alt: "Two clients being treated side by side",
+      },
+      {
+        type: "image",
+        src: PHOTOS.skinCheck.src,
+        alt: PHOTOS.skinCheck.alt,
+      },
+      {
+        type: "video",
+        video: VIDEOS.galleryLegCloseUp,
+        alt: "Close-up of a practitioner's hands at work",
       },
     ],
   },
   values: {
-    heading: "Why choose Restora",
+    heading: `Why choose ${SITE_NAME}`,
     statement:
-      "Choosing a massage service involves more than selecting a treatment. Comfort, convenience and the overall experience also matter.",
-    action: { label: "About Restora", href: "/about" },
+      "Clients choose La Beauté because they get more than a treatment. They get a plan that works, and an honest answer about whether they need it at all.",
+    action: { label: `About ${SITE_NAME}`, href: "/about" },
     items: [
       {
-        title: "convenience at your doorstep",
-        body: "Enjoy massage services without travelling across Dubai. Restora brings the experience to your preferred location, subject to availability.",
+        title: "expertise",
+        body: "Trained professionals delivering safe, advanced aesthetic treatments, with the clinical understanding to know when not to treat.",
       },
       {
-        title: "personalised treatment options",
-        body: "Different people have different relaxation preferences. Our range of treatments allows you to select an experience that suits your needs and comfort level.",
+        title: "personalisation",
+        body: "Every treatment is tailored to enhance your own features. We work in proportion to your face, not to a trend.",
       },
       {
-        title: "flexible session durations",
-        body: "Choose from 60-, 90- or 120-minute sessions depending on the treatment and your preferred experience.",
+        title: "innovation",
+        body: "Current techniques and carefully selected products with proven dermatological evidence behind them.",
       },
       {
-        title: "comfort and privacy",
-        body: "Enjoy your massage in a familiar environment where you can relax without the distractions of travelling or visiting a busy location.",
+        title: "care",
+        body: "Your comfort and confidence sit at the heart of every appointment, from the first consultation to the review.",
       },
       {
-        title: "options for men and women",
-        body: "Restora provides massage and wellness options for both men and women, with different treatments available to suit individual preferences.",
+        title: "no pressure, ever",
+        body: "We listen carefully and never push unnecessary procedures. If something will not help you, we will tell you.",
       },
     ],
-    imageSrc: PHOTOS.prenatal.src,
+    imageSrc: PHOTOS.hydrafacial.src,
   },
   milestone: {
-    heading: "make relaxation part of your routine",
-    action: { label: "Book your session today", href: "/book" },
-    imageSrc: PHOTOS.swedishRelaxation.src,
+    heading: "ready to feel confident in your skin again?",
+    action: { label: "Book your free consultation", href: "/book" },
+    imageSrc: PHOTOS.dermalFillers.src,
   },
 };

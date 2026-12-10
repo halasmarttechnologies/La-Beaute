@@ -24,7 +24,8 @@ export function Footer({ className = "" }: FooterProps) {
         Sized in container units (`cqw`) so the word spans the footer's width at any size.
       */}
       <div aria-hidden="true" className="@container px-4 pt-4 select-none sm:px-6 sm:pt-6">
-        <p className="text-[36.8cqw] leading-[0.78] tracking-[-0.06em] whitespace-nowrap lowercase">
+        {/* Sized so the name spans the footer's width exactly; retune it if the name changes. */}
+        <p className="text-[27.9cqw] leading-[0.78] tracking-[-0.06em] whitespace-nowrap lowercase">
           {SITE_NAME}
         </p>
       </div>

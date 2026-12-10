@@ -10,7 +10,7 @@
 
 ```text
 frontend/
-├── public/            images/{brand,treatments,details,icons,social}, videos/{hero,gallery}, icons/
+├── public/            images/{treatments,details,social}, videos/{hero,gallery}, icons/
 ├── src/
 │   ├── app/           Root layout (html/body, metadata), global styles (design tokens)
 │   │   └── (site)/    Route group for public pages; does not appear in URLs
@@ -52,7 +52,7 @@ sections**: the group's `layout.tsx` supplies the announcement bar, the sticky n
    `<page>.types.ts` and `index.ts` (see `components/about/`).
 2. Put its copy and image paths in `constants/<page>.ts`.
 3. Add `app/(site)/<page>/page.tsx` that exports `metadata` (`title` is short, e.g. "About";
-   the root layout's template appends "| Restora") and renders the page component.
+   the root layout's template appends "| La Beauté") and renders the page component.
 
 Shared building blocks (`SplitRow`, `PillLink`, `ArrowButton`, `FeaturedServices`,
 `DisclosureList`, `SocialGallery`, `AutoplayVideo`, `SectionHeading` / `SectionLabel`,
@@ -83,7 +83,7 @@ on/off switch and the private preview.
 
 ### Booking (`/book`) and WhatsApp
 
-A booking ends as a WhatsApp message from the visitor to Restora (`WHATSAPP` in
+A booking ends as a WhatsApp message from the visitor to the clinic (`WHATSAPP` in
 `constants/booking.ts`), written out in full. **Nothing is sent to or stored on our servers**:
 there is no endpoint to spam or attack, no personal data at rest and no API key. The visitor
 taps send in their own WhatsApp, and the team confirms there.
@@ -96,24 +96,24 @@ taps send in their own WhatsApp, and the team confirms there.
    inside `<Suspense>` so the page stays pre-built) and checks every value against the menu
    and the calendar (`getBookingSelection`): a tampered link can't pre-fill anything not on
    offer. `BookingForm` shows treatment, length and people; date and time; then name,
-   emirate, address, therapist preference and notes; and `BookingQuote`, the live total.
+   appointment type, town, clinician preference and notes; and `BookingQuote`, the live total.
 3. **Submit**: `validateBooking` checks it all again; if it passes, `bookingMessage` writes
    the message, `whatsappLink` builds the `wa.me` link, and it opens in a new tab
    (`noopener,noreferrer`). `BookingSent` then shows the reference (`RST-XXXXXX`), an "Open
    WhatsApp" link (in case the tab was blocked) and "Change booking" (the form is hidden, not
    removed, so what was typed is kept).
 
-| File (`lib/booking/`) | Role                                                                  |
-| --------------------- | --------------------------------------------------------------------- |
-| `schedule.ts`         | UAE time (UTC+4), start times, notice, the booking window, formatting |
-| `pricing.ts`          | `quote()`: offer or regular price per person, total and saving        |
-| `selection.ts`        | Reads and checks a `/book` link                                       |
-| `validate.ts`         | Checks the whole form; returns a typed `Booking` or field errors      |
-| `text.ts`             | Cleans typed text before it enters the message (see below)            |
-| `message.ts`          | The WhatsApp message, the `wa.me` link, the booking reference         |
+| File (`lib/booking/`) | Role                                                                 |
+| --------------------- | -------------------------------------------------------------------- |
+| `schedule.ts`         | Clinic time (Europe/London), start times, notice, window, formatting |
+| `pricing.ts`          | `quote()`: offer or regular price per person, total and saving       |
+| `selection.ts`        | Reads and checks a `/book` link                                      |
+| `validate.ts`         | Checks the whole form; returns a typed `Booking` or field errors     |
+| `text.ts`             | Cleans typed text before it enters the message (see below)           |
+| `message.ts`          | The WhatsApp message, the `wa.me` link, the booking reference        |
 
 Rules live in **`constants/booking.ts`**: hours (every 30 min from 9 am to midnight), notice
-(2 hours), window (30 days), up to 4 people, the seven emirates, regular prices and `OFFER`.
+(2 hours), window (30 days), up to 4 people, the appointment types, regular prices and `OFFER`.
 Set `OFFER.endsAt` to end the offer: the pages switch to regular prices by themselves (the
 structured data on the next deploy). A length with no listed price (45 min) is quoted by the
 team.
@@ -124,7 +124,7 @@ can't know "today". Before the clock is read, the date row shows a short loading
 **Security of the message.** Everything typed is cleaned (`cleanLine` / `cleanParagraph`):
 WhatsApp formatting marks (`*`, `_`, `~` and the backtick), control characters, zero-width
 characters and bidirectional overrides are removed, whitespace is collapsed and lengths are
-limited. So a visitor can't type a bold "_Quote:_ AED 1" that passes for one of the message's
+limited. So a visitor can't type a bold "_Quote:_ £1" that passes for one of the message's
 own lines, or hide or reverse text. The price always comes from the price list, never from
 the form.
 
@@ -134,13 +134,13 @@ Every page is found by its own title and description, has one canonical address,
 itself when shared, and tells search engines what it is about.
 
 - **Titles and descriptions**: `constants/seo.ts` (`HOME_SEO`, `PAGE_SEO`, `SERVICE_SEO`),
-  written for the searches each page should win ("deep tissue massage at home", "massage
-  UAE") and kept true to the page. Titles stay under 50 characters (the layout adds
-  " | Restora"), descriptions 50–165.
+  written for the searches each page should win ("hydrafacial Bradford", "aesthetic clinic
+  Bradford") and kept true to the page. Titles stay under 50 characters (the layout adds
+  " | La Beauté"), descriptions 50–165.
 - **`pageMetadata()`** (`config/metadata.ts`) gives every page its title, description,
   canonical URL (`alternates.canonical`) and its own Open Graph / X preview (`og:url` is the
   page; blog posts are shared as articles with their date). The canonical makes
-  `/book?service=…`, the `restora.ae` redirect and preview deployments all count as one page.
+  `/book?service=…` and preview deployments all count as one page.
 - **`/sitemap.xml`** (`app/sitemap.ts`): every page, each treatment's and post's photo (image
   search) and each post's date. **`/robots.txt`** (`app/robots.ts`) allows everything and
   links the sitemap.
@@ -148,7 +148,7 @@ itself when shared, and tells search engines what it is about.
   everything and every response carries `X-Robots-Tag: noindex, nofollow` (`isIndexable` in
   `config/site.ts`, mirrored in `next.config.ts`). `/coming-soon` is `noindex` everywhere.
 - **Structured data** (JSON-LD, `lib/structured-data/`, rendered by `StructuredData`): the
-  business on every page (`HealthAndBeautyBusiness` serving the UAE: hours, phone, price
+  business on every page (`HealthAndBeautyBusiness` in Bradford: address, hours, phone, price
   range); each treatment as a `Service` with its prices; the menu as an `ItemList`; posts as
   `BlogPosting`; the FAQ as `FAQPage`; and breadcrumbs. Built from the same constants as the
   pages, so they can't disagree. `serializeJsonLd` escapes `<`, `>` and `&`, so nothing in the
@@ -189,19 +189,19 @@ service page, edit `components/service-page/`.
 ```text
 src/
 ├── app/(site)/services/
-│   ├── deep-tissue/page.tsx          ─┐
-│   ├── swedish-relaxation/page.tsx    │ one folder per service: metadata (title =
-│   ├── sports-recovery/page.tsx       │ service name) + <ServicePage {...CONTENT} />
-│   ├── prenatal/page.tsx              │
-│   ├── signature-restora/page.tsx     │
-│   └── reflexology/page.tsx          ─┘
+│   ├── hydrafacial/page.tsx          ─┐
+│   ├── dermal-fillers/page.tsx        │ one folder per service: metadata (title =
+│   ├── non-surgical-facelift/page.tsx │ service name) + <ServicePage {...CONTENT} />
+│   ├── skin-pigmentation/page.tsx     │
+│   ├── fat-dissolving/page.tsx        │
+│   └── laser-hair-regrowth/page.tsx  ─┘
 ├── constants/services/
 │   ├── index.ts                      barrel: FEATURED_SERVICES, SERVICES
 │   ├── catalogue.ts                  the menu: name, code, description, photo, link
 │   ├── shared.ts                     copy shared by every service page (steps, aftercare,
 │   │                                 gift, headings, gallery, row photos)
 │   ├── create-service-page.ts        builds one page's props from the three sources above
-│   ├── deep-tissue.ts … reflexology.ts   each service's own content
+│   ├── hydrafacial.ts … laser-hair-regrowth.ts   each service's own content
 └── components/service-page/          the layout, one file per section
     ├── service-page.tsx              composes the sections (order documented at the top)
     ├── service-page.types.ts         all prop and content types
@@ -332,8 +332,8 @@ the viewport. On smaller screens the gutter shrinks to 12–24px.
 - `AnnouncementBar` (`<aside aria-label="Announcement">`): black rounded strip, 11px white
   uppercase text, centered.
 - `Navbar` (`<header>`, laid over the top of the hero card):
-  - three columns: Services, About and Blogs on the left; the lowercase `restora.` wordmark in
-    the center (the dot is `aria-hidden`, so the link is read as "Restora"); Search, Contact
+  - three columns: Services, About and Blogs on the left; the lowercase `la beauté.` wordmark in
+    the center (the dot is `aria-hidden`, so the link is read as "La Beauté"); Search, Contact
     and Book on the right (links from `constants/navigation.ts`). On small screens the bar is
     Menu · wordmark · Search;
   - Search (`components/search/`): a button that opens a native modal `<dialog>`
@@ -442,15 +442,12 @@ object-cover`); the poster comes first in the DOM, so the video paints over it o
   service cards from `constants/services.ts` (type `FeaturedService` in `types/service.ts`).
   Desktop: three-column grid, 36px gap, cards 5:6. Below 1024px: horizontal scroll with snap
   points.
-  - `ServiceCard`: off-white (`--color-background`) card with a large lowercase display word, a centred service icon (`iconSrc`), and the service name, duration
-    and description. The `<h3>` link is stretched over the card, so the whole card is
-    clickable.
-  - Hover / keyboard focus: the icon fades and shrinks out, the service photo (`imageSrc`)
-    fades in behind a brand-black scrim, and the text turns white. Transitions are disabled
-    under `prefers-reduced-motion`.
-  - Icons are `ICONS` in `constants/photos.ts` (`public/images/icons/`), transparent WebP in brand black
-    (`#222222`). Source artwork on a coloured background is converted by mapping darkness to
-    alpha and cropping to the artwork, so it sits cleanly on any brand surface.
+  - `ServiceCard`: the service photo (`imageSrc`) fills the card behind a brand-black scrim
+    that darkens the top and bottom, carrying a large lowercase display word in white and the
+    service name, duration and description. The `<h3>` link is stretched over the card, so the
+    whole card is clickable.
+  - Hover / keyboard focus: the photo eases from a slight zoom back to its natural scale.
+    The transition is disabled under `prefers-reduced-motion`.
 - `FeatureBanner` (`<section>` labelled by its `<h2>`): full-width rounded photo card with a
   centred lowercase headline, short copy and a `PillLink`. Content from `HOME_FEATURE_BANNER`
   in `constants/home.ts`; photo from `PHOTOS`. Desktop ratio 21:10 (1800×857 at
@@ -542,25 +539,22 @@ a divided `<ul>` of native `<details>` items, so it needs no JavaScript.
 
 ### Favicon, app icons and link previews
 
-The icons are the logo's lowercase "r" in brand off-white (`#F1F0ED`) on a brand-black
-(`#222222`) tile, in the brand typeface at regular weight (Arial, the brand stack's fallback,
-whose "r" matches Helvetica's). Declared in `src/config/metadata.ts` and used by the root
-layout and `app/manifest.ts`.
+The icons are the logo's lowercase "lb" in brand cream (`#FAF1EC`) on a brand-black
+(`#202020`) tile, in the brand typeface at regular weight (Arial, the brand stack's fallback).
+Declared in `src/config/metadata.ts` and used by the root layout and `app/manifest.ts`.
 
-| File (`public/`)                   | Size                  | Used for                                       |
-| ---------------------------------- | --------------------- | ---------------------------------------------- |
-| `icons/favicon.ico`                | 16, 32, 48 (one file) | Browser tab (also served at `/favicon.ico`)    |
-| `icons/icon-192.png`, `-512`       | 192, 512              | Bookmarks, search results, Android             |
-| `icons/apple-touch-icon.png`       | 180, opaque square    | iPhone / iPad home screen (iOS rounds corners) |
-| `icons/icon-maskable-512.png`      | 512, safe-zone art    | Android adaptive icons (manifest, `maskable`)  |
-| `images/social/og-towel.jpg`       | 1200 × 630            | Link previews (`og:image`, `twitter:image`)    |
-| `images/social/og-coming-soon.jpg` | 1200 × 630            | Link previews while coming-soon mode is on     |
+| File (`public/`)                             | Size                  | Used for                                       |
+| -------------------------------------------- | --------------------- | ---------------------------------------------- |
+| `icons/favicon.ico`                          | 16, 32, 48 (one file) | Browser tab (also served at `/favicon.ico`)    |
+| `icons/icon-192.png`, `-512`                 | 192, 512              | Bookmarks, search results, Android             |
+| `icons/apple-touch-icon.png`                 | 180, opaque square    | iPhone / iPad home screen (iOS rounds corners) |
+| `icons/icon-maskable-512.png`                | 512, safe-zone art    | Android adaptive icons (manifest, `maskable`)  |
+| `images/social/og-la-beaute.jpg`             | 1200 × 630            | Link previews (`og:image`, `twitter:image`)    |
+| `images/social/og-coming-soon-la-beaute.jpg` | 1200 × 630            | Link previews while coming-soon mode is on     |
 
-- Every size is drawn at 2048 px and scaled down, so edges stay smooth. The "r" is centred
-  optically (halfway between its ink box and its centre of mass, since the stem outweighs the
-  arm) and fills 60% of the tile's height on the tab icons, whose corners are rounded (22%)
-  and transparent. The Apple icon is an opaque square with the "r" at 52%; the maskable icon
-  keeps it at 46%, inside Android's safe circle. The 16-48 px sizes get a light sharpen
+- Every size is drawn at 512 px and scaled down, so edges stay smooth. The "lb" is centred
+  optically and fills the tile's width with its corners rounded (22%). The maskable icon drops
+  the rounding and holds the letters at 72%, inside Android's safe circle. The small sizes get a light sharpen
   (unsharp mask, radius 0.5, 35%) so the stem stays crisp without a halo.
 - Link previews: `socialMetadata()` (`src/config/metadata.ts`) builds the `openGraph` and
   `twitter` (`summary_large_image`) tags. The root layout uses the full-site image; the
@@ -574,22 +568,19 @@ layout and `app/manifest.ts`.
 
 ### Images
 
-Every photograph is declared once in `src/constants/photos.ts` as `PHOTOS`, and every
-line-art treatment mark in the same file as `ICONS`. Pages reference an entry
-(`PHOTOS.deepTissue.src`), never a path, so one edit there changes a picture everywhere it
+Every photograph is declared once in `src/constants/photos.ts` as `PHOTOS`. Pages reference an entry
+(`PHOTOS.hydrafacial.src`), never a path, so one edit there changes a picture everywhere it
 appears, and the browser downloads it once even when several sections show it. The files
 under `public/images/` are laid out to match:
 
-| Folder        | Holds                                                      |
-| ------------- | ---------------------------------------------------------- |
-| `brand/`      | signature detail shots, e.g. the embroidered Restora towel |
-| `treatments/` | one photograph per treatment, named after its slug         |
-| `details/`    | close-ups used by editorial rows, banners and the gallery  |
-| `icons/`      | line-art treatment marks in brand black on white           |
-| `social/`     | 1200 x 630 link-preview images (see Link previews above)   |
+| Folder        | Holds                                                     |
+| ------------- | --------------------------------------------------------- |
+| `treatments/` | one photograph per treatment, named after its slug        |
+| `details/`    | close-ups used by editorial rows, banners and the gallery |
+| `social/`     | 1200 x 630 link-preview images (see Link previews above)  |
 
 `tests/constants/photos.test.ts` fails if a declared file is missing, is not the size it
-declares, is over budget (450 KB a photo, 80 KB an icon), or if a file sits in
+declares, is over budget (450 KB a photo), or if a file sits in
 `public/images/` that no entry points at.
 
 A stored photo is a **master**, not what a visitor downloads: `next/image` resizes and
@@ -598,7 +589,7 @@ re-encodes it per screen as **WebP at quality 95** (`images.formats` and `images
 with `object-cover`.
 
 Why not AVIF, and why 95: `next/image` scales its `quality` by 50/80 for AVIF, so AVIF never
-gets above encoder quality 63, and Restora's dark, low-key photos lose skin, stubble and towel
+gets above encoder quality 63, and the site's photos lose skin and fabric
 texture to it. Measured against the original photos at 1080 px (VMAF; 95+ is
 indistinguishable): AVIF at the default quality 75 scored 87-89, AVIF at its best 92-93, WebP
 90 93-94, **WebP 95 95-96**. WebP 95 costs about 60-90 KB for a 1080 px photo.
@@ -635,7 +626,7 @@ indistinguishable): AVIF at the default quality 75 scored 87-89, AVIF at its bes
 
 ### Gallery videos
 
-Five portrait clips fill the six video tiles of the "you + restora" strip: the `gallery*`
+Portrait clips fill the six video tiles of the "you + la beauté" strip: the `gallery*`
 entries in `VIDEOS` (files in `public/videos/gallery/`, one file each, named after what they
 show). They are items with `type: "video"` and a `video` in `HOME_BRAND_STORY.gallery.items`
 (`constants/home.ts`), alternating with the photos and opening and closing on a video

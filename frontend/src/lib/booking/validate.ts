@@ -1,4 +1,4 @@
-import { EMIRATES, MAX_GUESTS, THERAPIST_PREFERENCES } from "@/constants/booking";
+import { APPOINTMENT_TYPES, MAX_GUESTS, CLINICIAN_PREFERENCES } from "@/constants/booking";
 import { messages } from "@/i18n";
 import type { Service } from "@/types/service";
 
@@ -16,9 +16,9 @@ export type BookingField =
   | "date"
   | "time"
   | "name"
-  | "emirate"
+  | "appointmentType"
   | "address"
-  | "therapist"
+  | "clinician"
   | "notes";
 
 /** The form as submitted: every value is text, exactly as the browser sent it. */
@@ -35,19 +35,19 @@ export interface Booking {
   /** Minutes after midnight; 1440 is midnight at the end of `date`. */
   readonly time: number;
   readonly name: string;
-  readonly emirate: string;
+  readonly appointmentType: string;
   readonly address: string;
   /** Empty when the visitor has no preference. */
-  readonly therapist: string;
+  readonly clinician: string;
   readonly notes: string;
 }
 
-const NO_PREFERENCE = THERAPIST_PREFERENCES[0];
+const NO_PREFERENCE = CLINICIAN_PREFERENCES[0];
 const GUEST_COUNT = /^[1-9]\d?$/;
 
 /**
  * Checks a booking against the menu, the calendar at `now` and the field limits. Choices must
- * be ones the form offers, so a tampered form can't book a treatment, length, time or emirate
+ * be ones the form offers, so a tampered form can't book a treatment, length, time or appointmentType
  * that isn't on offer. Text is cleaned (see `text.ts`) before its length is checked.
  */
 export function validateBooking(
@@ -78,7 +78,8 @@ export function validateBooking(
   if (!name) errors.name = text.name;
   else if (characterCount(name) > BOOKING_LIMITS.name) errors.name = text.nameTooLong;
 
-  if (!(EMIRATES as readonly string[]).includes(input.emirate)) errors.emirate = text.emirate;
+  if (!(APPOINTMENT_TYPES as readonly string[]).includes(input.appointmentType))
+    errors.appointmentType = text.appointmentType;
 
   const address = cleanLine(input.address);
   if (!address) errors.address = text.address;
@@ -86,9 +87,9 @@ export function validateBooking(
     errors.address = text.addressTooLong;
   }
 
-  const therapist = input.therapist === NO_PREFERENCE ? "" : input.therapist;
-  if (therapist && !(THERAPIST_PREFERENCES as readonly string[]).includes(therapist)) {
-    errors.therapist = text.therapist;
+  const clinician = input.clinician === NO_PREFERENCE ? "" : input.clinician;
+  if (clinician && !(CLINICIAN_PREFERENCES as readonly string[]).includes(clinician)) {
+    errors.clinician = text.clinician;
   }
 
   const notes = cleanParagraph(input.notes);
@@ -107,9 +108,9 @@ export function validateBooking(
       date: input.date,
       time,
       name,
-      emirate: input.emirate,
+      appointmentType: input.appointmentType,
       address,
-      therapist,
+      clinician,
       notes,
     },
     errors,

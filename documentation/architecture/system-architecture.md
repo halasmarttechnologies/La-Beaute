@@ -2,13 +2,13 @@
 
 ## Overview
 
-Restora is a monorepo managed with **npm workspaces**. It contains two independent
+La Beauté is a monorepo managed with **npm workspaces**. It contains two independent
 applications and one documentation tree, all at the repository root:
 
 | Directory        | Responsibility                                           | Workspace           |
 | ---------------- | -------------------------------------------------------- | ------------------- |
-| `frontend/`      | Public website (Next.js App Router, React, Tailwind CSS) | `@restora/frontend` |
-| `backend/`       | Business logic and API (TypeScript, framework pending)   | `@restora/backend`  |
+| `frontend/`      | Public website (Next.js App Router, React, Tailwind CSS) | `@la-beaute/frontend` |
+| `backend/`       | Business logic and API (TypeScript, framework pending)   | `@la-beaute/backend`  |
 | `documentation/` | Architecture, standards, testing and deployment docs     | —                   |
 
 ## Principles

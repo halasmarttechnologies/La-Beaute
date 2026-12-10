@@ -3,10 +3,8 @@ import { HOME_BRAND_STORY } from "@/constants/home";
 import { PHOTOS } from "@/constants/photos";
 
 /**
- * Content that is the same on every service page. Change it here once and all six pages
- * update. Per-service content lives in each service's own file (e.g. `deep-tissue.ts`).
- *
- * Placeholder copy; photographs come from the shared library in `constants/photos.ts`.
+ * Content that is the same on every treatment page. Change it here once and all six pages
+ * update. Per-treatment content lives in each treatment's own file (e.g. `hydrafacial.ts`).
  */
 export const SERVICE_PAGE_SHARED = {
   /** Section headings. */
@@ -16,32 +14,32 @@ export const SERVICE_PAGE_SHARED = {
     pairings: "pairs well with",
     reviews: "reviews",
   },
-  gallery: { ...HOME_BRAND_STORY.gallery, heading: "felt by you" },
-  /** "What's included" checklist in every service hero. */
+  gallery: { ...HOME_BRAND_STORY.gallery, heading: "seen at the clinic" },
+  /** "What's included" checklist in every treatment hero. */
   included: [
-    "A short consultation first",
-    "A professional massage table",
-    "Fresh linens and warm, plant-based oils",
-    "Salt&Mūd products",
+    "A full consultation and skin assessment",
+    "A written, costed treatment plan",
+    "Treatment by a trained clinician",
+    "Aftercare advice and a review appointment",
   ],
   steps: {
-    heading: "your session",
+    heading: "your appointment",
     items: [
       {
         title: "Consultation",
-        body: "A few minutes to talk through how you feel, any areas to focus on and the pressure you like.",
+        body: "We talk through your concerns, your medical history and what you want to change, then assess your skin or scalp in person.",
       },
       {
-        title: "Settle in",
-        body: "Warm linens, soft lighting and quiet. Your therapist leaves the room while you get comfortable.",
+        title: "Your plan",
+        body: "You get an honest recommendation and a written cost before anything is agreed. If a treatment is not right for you, we say so.",
       },
       {
         title: "Your treatment",
-        body: "Unhurried, focused work shaped around you. Ask for lighter or firmer pressure at any time.",
+        body: "Carried out in a clean, private clinic room, with numbing where it helps and time taken to keep you comfortable.",
       },
       {
-        title: "Time to rest",
-        body: "A few quiet minutes before you get up, with water or tea, so you leave feeling grounded.",
+        title: "Aftercare and review",
+        body: "Written aftercare before you leave, and a review appointment so we can see how the result has settled.",
       },
     ],
   },
@@ -49,36 +47,36 @@ export const SERVICE_PAGE_SHARED = {
     heading: "aftercare",
     items: [
       {
-        title: "Stand up slowly",
-        body: "You may feel a little lightheaded. Drink water and eat something light.",
+        title: "Keep the area clean",
+        body: "Leave the treated skin alone for the rest of the day: no make-up, no scrubbing, and no touching with unwashed hands.",
       },
       {
         title: "Keep the day easy",
-        body: "Skip hard exercise for the rest of the day. Gentle stretching and a warm shower can help your muscles settle.",
+        body: "Skip the gym, saunas, steam rooms and alcohol for 24 to 48 hours. Protect the area from strong sun and use SPF 50 daily.",
       },
       {
-        title: "Speak to a doctor if needed",
-        body: "Contact your doctor if pain feels severe, keeps getting worse or comes with swelling, numbness or unusual bruising.",
+        title: "Call us if you are worried",
+        body: "Mild redness or swelling is normal. Contact the clinic straight away if you have increasing pain, a spreading rash, blanching skin or any sign of infection.",
       },
     ],
   },
   gift: {
-    heading: "give the gift of rest",
-    body: "Gift cards cover any treatment on our menu and arrive beautifully presented, ready to give or to send.",
-    action: { label: "Buy a gift card", href: "/contact" },
-    imageSrc: PHOTOS.towel.src,
+    heading: "give the gift of confidence",
+    body: "Gift vouchers cover any treatment on our menu and arrive beautifully presented, ready to give or to send.",
+    action: { label: "Buy a gift voucher", href: "/contact" },
+    imageSrc: PHOTOS.afterCare.src,
   },
   /**
    * Photos for the split rows, used in this order. Each page skips its own hero photo, so the
    * same picture never appears twice in a row (see `createServicePage`).
    */
   photos: [
-    PHOTOS.headAndFace.src,
-    PHOTOS.warmOil.src,
-    PHOTOS.signatureRestora.src,
-    PHOTOS.handsAndWrists.src,
-    PHOTOS.sportsRecovery.src,
-    PHOTOS.robeAndSerum.src,
+    PHOTOS.consultation.src,
+    PHOTOS.treatmentRoom.src,
+    PHOTOS.facial.src,
+    PHOTOS.skinBoosters.src,
+    PHOTOS.scalpAnalysis.src,
+    PHOTOS.afterCare.src,
   ],
 } as const satisfies Pick<
   ServicePageProps,

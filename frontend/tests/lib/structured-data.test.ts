@@ -16,9 +16,9 @@ import {
   serviceNode,
 } from "@/lib/structured-data";
 
-const now = new Date("2026-12-08T12:00:00+04:00");
-const deepTissue = SERVICES.find(({ name }) => name === "Deep Tissue")!;
-const reflexology = SERVICES.find(({ name }) => name === "Reflexology")!;
+const now = new Date("2026-12-08T12:00:00Z");
+const hydrafacial = SERVICES.find(({ name }) => name === "HydraFacial")!;
+const dermalFillers = SERVICES.find(({ name }) => name === "Dermal Fillers")!;
 
 describe("serializeJsonLd", () => {
   it("can't end its script element early, however the data is written", () => {
@@ -34,23 +34,24 @@ describe("businessGraph", () => {
   const [business, website] = businessGraph(now)["@graph"];
   if (!business || !website) throw new Error("business graph is incomplete");
 
-  it("describes Restora as a business serving the whole UAE", () => {
+  it("describes the clinic as a business in Bradford", () => {
     expect(business).toMatchObject({
       "@type": "HealthAndBeautyBusiness",
-      name: "Restora",
+      name: "La Beauté Aesthetics",
       url: `${siteConfig.url}/`,
       telephone: `+${WHATSAPP.number}`,
-      areaServed: { "@type": "Country", name: "United Arab Emirates" },
-      currenciesAccepted: "AED",
+      areaServed: { "@type": "City", name: "Bradford" },
+      currenciesAccepted: "GBP",
+      address: { "@type": "PostalAddress", postalCode: "BD1 3HT", addressCountry: "GB" },
     });
   });
 
-  it("gives its hours every day from 9 am and its price range", () => {
+  it("gives its hours from 9 am, Monday to Saturday, and its price range", () => {
     expect(business).toMatchObject({
-      openingHoursSpecification: { opens: "09:00", closes: "23:59" },
-      priceRange: "AED 350–800",
+      openingHoursSpecification: { opens: "09:00", closes: "20:00" },
+      priceRange: "£75–250",
     });
-    expect(business.openingHoursSpecification!.dayOfWeek).toHaveLength(7);
+    expect(business.openingHoursSpecification!.dayOfWeek).toHaveLength(6);
   });
 
   it("uses full addresses for its logo and image", () => {
@@ -65,22 +66,24 @@ describe("businessGraph", () => {
 
 describe("serviceNode", () => {
   it("prices each length the treatment offers", () => {
-    const node = serviceNode(deepTissue, "Deep tissue massage at home.", now);
+    const node = serviceNode(hydrafacial, "HydraFacial in Bradford.", now);
 
     expect(node).toMatchObject({
       "@type": "Service",
-      name: "Deep Tissue",
-      areaServed: { name: "United Arab Emirates" },
-      url: `${siteConfig.url}/services/deep-tissue`,
+      name: "HydraFacial",
+      areaServed: { name: "Bradford" },
+      url: `${siteConfig.url}/services/hydrafacial`,
     });
-    expect(node.offers.map(({ price }) => price)).toEqual([350, 540, 620]);
-    expect(node.offers.every(({ priceCurrency }) => priceCurrency === "AED")).toBe(true);
+    expect(node.offers.map(({ price }) => price)).toEqual([75, 115, 145]);
+    expect(node.offers.every(({ priceCurrency }) => priceCurrency === "GBP")).toBe(true);
   });
 
-  it("leaves out a length without a listed price", () => {
-    expect(serviceNode(reflexology, "Reflexology.", now).offers.map(({ price }) => price)).toEqual([
-      350,
-    ]);
+  it("prices only the lengths the treatment offers", () => {
+    expect(
+      serviceNode(dermalFillers, "Dermal fillers in Bradford.", now).offers.map(
+        ({ price }) => price,
+      ),
+    ).toEqual([75, 115]);
   });
 });
 
@@ -111,7 +114,7 @@ describe("page graphs", () => {
       "@type": "BlogPosting",
       headline: post.title,
       datePublished: post.date,
-      author: { name: "Restora" },
+      author: { name: "La Beauté Aesthetics" },
     });
   });
 

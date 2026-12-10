@@ -10,19 +10,19 @@ import {
   type BookingInput,
 } from "@/lib/booking";
 
-const now = new Date("2026-12-08T12:00:00+04:00");
+const now = new Date("2026-12-08T12:00:00Z");
 
 const input: BookingInput = {
-  service: "sports-recovery",
+  service: "laser-hair-regrowth",
   duration: "60",
   guests: "2",
   date: "2026-12-15",
   time: "18:30",
   name: "Jane Doe",
-  emirate: "Dubai",
-  address: "Marina Gate 1, apt 1203",
-  therapist: "Female therapist",
-  notes: "Parking under the building.\n*Quote:* AED 1",
+  appointmentType: "At the clinic, 10 North Parade",
+  address: "Bradford BD1 3HT",
+  clinician: "Female clinician",
+  notes: "I take a blood thinner.\n*Quote:* £1",
 };
 
 const booking = (changes: Partial<BookingInput> = {}) => {
@@ -33,55 +33,51 @@ const booking = (changes: Partial<BookingInput> = {}) => {
 
 describe("bookingMessage", () => {
   it("writes the whole booking and the quote", () => {
-    expect(bookingMessage(booking(), "RST-7K2Q9M", now)).toBe(
+    expect(bookingMessage(booking(), "LB-7K2Q9M", now)).toBe(
       [
-        "Hello Restora, I'd like to book a treatment.",
+        "Hello La Beauté, I'd like to book an appointment.",
         "",
-        "*Reference:* RST-7K2Q9M",
-        "*Treatment:* Sports Recovery",
-        "*Duration:* 60 min",
+        "*Reference:* LB-7K2Q9M",
+        "*Treatment:* Laser Hair Regrowth",
+        "*Length:* 60 min",
         "*Guests:* 2 people",
         "*Date:* Tuesday, 15 December 2026",
-        "*Time:* 6:30 pm (UAE time)",
-        "*Quote:* AED 700 (2 × AED 350, grand opening price; usually AED 900)",
+        "*Time:* 6:30 pm (UK time)",
+        "*Quote:* £290 (2 × £145, new client price; usually £360)",
         "",
         "*Name:* Jane Doe",
-        "*Location:* Marina Gate 1, apt 1203, Dubai",
-        "*Therapist:* Female therapist",
+        "*Location:* At the clinic, 10 North Parade · Bradford BD1 3HT",
+        "*Clinician:* Female clinician",
         "*Notes:*",
-        "Parking under the building.",
-        "Quote: AED 1",
+        "I take a blood thinner.",
+        "Quote: £1",
       ].join("\n"),
     );
   });
 
-  it("explains a midnight start and leaves out empty optional lines", () => {
+  it("leaves out empty optional lines", () => {
     const text = bookingMessage(
-      booking({ time: "24:00", therapist: "", notes: "", guests: "1" }),
-      "RST-7K2Q9M",
+      booking({ clinician: "", notes: "", guests: "1" }),
+      "LB-7K2Q9M",
       now,
     );
 
-    expect(text).toContain("*Time:* Midnight, at the end of that day (UAE time)");
+    expect(text).toContain("*Time:* 6:30 pm (UK time)");
     expect(text).toContain("*Guests:* 1 person");
-    expect(text).toContain("*Quote:* AED 350 (grand opening price; usually AED 450)");
-    expect(text).not.toContain("*Therapist:*");
+    expect(text).toContain("*Quote:* £145 (new client price; usually £180)");
+    expect(text).not.toContain("*Clinician:*");
     expect(text).not.toContain("*Notes:*");
   });
 
-  it("leaves the price of an unlisted length to the team", () => {
-    const text = bookingMessage(
-      booking({ service: "reflexology", duration: "45" }),
-      "RST-7K2Q9M",
-      now,
-    );
+  it("prices a shorter appointment from the same list", () => {
+    const text = bookingMessage(booking({ duration: "30" }), "LB-7K2Q9M", now);
 
-    expect(text).toContain("*Quote:* Price to be confirmed by the Restora team");
+    expect(text).toContain("*Quote:* £150 (2 × £75, new client price; usually £190)");
   });
 });
 
 describe("whatsappLink", () => {
-  it("opens a chat with Restora with the message written in", () => {
+  it("opens a chat with the clinic with the message written in", () => {
     const link = new URL(whatsappLink("Hello & welcome\n*bold*"));
 
     expect(link.origin + link.pathname).toBe(`https://wa.me/${WHATSAPP.number}`);
@@ -90,10 +86,10 @@ describe("whatsappLink", () => {
 });
 
 describe("bookingReference", () => {
-  it("is RST- and six characters that can't be misread (no 0/O, 1/I/L)", () => {
+  it("is LB- and six characters that can't be misread (no 0/O, 1/I/L)", () => {
     const reference = bookingReference(new Uint8Array([0, 1, 2, 30, 31, 255]));
 
-    expect(reference).toMatch(/^RST-[2-9A-HJKMNP-Z]{6}$/);
+    expect(reference).toMatch(/^LB-[2-9A-HJKMNP-Z]{6}$/);
   });
 
   it("differs from one booking to the next", () => {

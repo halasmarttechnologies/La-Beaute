@@ -1,8 +1,10 @@
+import { messages } from "@/i18n";
+
 import type { ServiceSpec } from "./service-page.types";
 
-/** Quick facts under the description (pressure, focus, best for…), skipping duration. */
+/** Quick facts under the description (comfort, focus, best for…), skipping the length. */
 export function ServiceFacts({ specs }: { readonly specs: readonly ServiceSpec[] }) {
-  const facts = specs.filter(({ label }) => label !== "Duration");
+  const facts = specs.filter(({ label }) => label !== messages.booking.duration);
   if (facts.length === 0) return null;
 
   return (

@@ -6,19 +6,19 @@ import { SERVICES } from "@/constants/services";
 export const SERVICES_MENU: ServicesMenuContent = {
   filters: [
     { label: "Featured" },
-    { label: "Relax", category: "relax" },
-    { label: "Recover", category: "recover" },
-    { label: "Specialty", category: "specialty" },
+    { label: "Face", category: "face" },
+    { label: "Body", category: "body" },
+    { label: "Hair", category: "hair" },
   ],
   services: SERVICES,
-  action: { label: "View all services", href: "/services" },
+  action: { label: "View all treatments", href: "/services" },
 };
 
-/** Content of the /services page: same filters and services as the menu. Placeholder copy. */
+/** Content of the /services page: same filters and treatments as the menu. */
 export const SERVICES_OVERVIEW: ServicesOverviewProps = {
   heading: "our services",
   intro:
-    "A short menu of treatments, each one shaped around how your body feels on the day. Choose a category, or browse them all.",
+    "Non-surgical treatments for skin, body and hair, each one planned around a consultation rather than a trend. Choose a category, or browse them all.",
   filters: SERVICES_MENU.filters,
   services: SERVICES,
 };

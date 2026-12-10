@@ -4,15 +4,18 @@
 @custom-variant short (@media (max-height: 500px));
 
 /*
- * Restora design tokens — the single source of truth for brand values.
- * Only the approved palette may be added here.
+ * La Beauté design tokens — the single source of truth for brand values.
+ * Only the approved palette may be added here: the clinic's warm cream, its bronze accent,
+ * near-black and white.
  */
 :root {
   /* Light-only design (see `colorScheme` in layout.tsx). */
   color-scheme: light;
-  --color-background: #f1f0ed;
-  --color-black: #222222;
+  --color-background: #faf1ec;
+  --color-black: #202020;
   --color-white: #ffffff;
+  /* La Beauté's bronze: calls to action, the announcement bar and the selection highlight. */
+  --color-accent: #a6631f;
 
   /* Site typeface: the Helvetica family, with Arial and the system sans-serif as fallbacks. */
   --font-brand: "Helvetica Neue", Helvetica, Arial, sans-serif;
@@ -22,6 +25,7 @@
   --color-brand-background: var(--color-background);
   --color-brand-black: var(--color-black);
   --color-brand-white: var(--color-white);
+  --color-brand-accent: var(--color-accent);
   --font-sans: var(--font-brand);
 }
 
@@ -52,7 +56,7 @@
   }
 
   ::selection {
-    background-color: var(--color-black);
+    background-color: var(--color-accent);
     color: var(--color-white);
   }
 }

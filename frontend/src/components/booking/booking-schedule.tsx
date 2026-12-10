@@ -1,7 +1,7 @@
 "use client";
 
 import { messages } from "@/i18n";
-import { bookableDates, startTimes, uaeClock } from "@/lib/booking";
+import { bookableDates, startTimes, clinicClock } from "@/lib/booking";
 
 import { DatePicker } from "./date-picker";
 import { TimeSelect } from "./time-select";
@@ -41,7 +41,7 @@ export function BookingSchedule({
       <DatePicker
         name="date"
         dates={bookableDates(now)}
-        today={uaeClock(now).date}
+        today={clinicClock(now).date}
         value={date}
         onChange={onDateChange}
         error={errors.date}
@@ -54,7 +54,7 @@ export function BookingSchedule({
         disabled={!date}
         error={errors.time}
       />
-      <p className="-mt-2 text-xs text-brand-black/60">{messages.booking.uaeTime}</p>
+      <p className="-mt-2 text-xs text-brand-black/60">{messages.booking.clinicTime}</p>
     </div>
   );
 }

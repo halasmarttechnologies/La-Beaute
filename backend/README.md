@@ -1,4 +1,4 @@
-# Restora — Backend
+# La Beauté — Backend
 
 TypeScript backend foundation. Phase 01 contains no HTTP framework, database or endpoints;
 those are chosen once real requirements exist.

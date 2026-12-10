@@ -1,39 +1,52 @@
-import {
-  BOOKING_DAYS,
-  BOOKING_HOURS,
-  MIN_NOTICE_MINUTES,
-  UAE_UTC_OFFSET_MINUTES,
-} from "@/constants/booking";
+import { BOOKING_DAYS, BOOKING_HOURS, CLINIC, MIN_NOTICE_MINUTES } from "@/constants/booking";
 import { LOCALE, messages } from "@/i18n";
 
 /**
- * When treatments can start. Every date and time here is in UAE time, whatever the visitor's
- * own time zone. Functions take `now` instead of reading the clock, so they are easy to test
- * and the page and the form always agree on what "now" is.
+ * When appointments can start. Every date and time here is the clinic's local time, whatever
+ * the visitor's own time zone, so someone booking from abroad still picks 4pm in Bradford.
+ * Functions take `now` instead of reading the clock, so they are easy to test and the page
+ * and the form always agree on what "now" is.
  */
 
 const MINUTE = 60_000;
 const DAY_MINUTES = 24 * 60;
 
-/** Every start time of a day, in minutes after midnight (9:00 am … midnight). */
+/** Every start time of a day, in minutes after midnight (9:00 am … 7:00 pm). */
 const ALL_START_TIMES: readonly number[] = Array.from(
   { length: (BOOKING_HOURS.last - BOOKING_HOURS.first) / BOOKING_HOURS.step + 1 },
   (_, index) => BOOKING_HOURS.first + index * BOOKING_HOURS.step,
 );
 
-export interface UaeClock {
-  /** Today's date in the UAE, e.g. "2026-12-08". */
+export interface ClinicClock {
+  /** Today's date at the clinic, e.g. "2026-12-08". */
   readonly date: string;
-  /** Minutes since midnight in the UAE. */
+  /** Minutes since midnight at the clinic. */
   readonly minutes: number;
 }
 
-/** The date and time in the UAE at `now`. (The UAE is UTC+4 all year: no daylight saving.) */
-export function uaeClock(now: Date): UaeClock {
-  const shifted = new Date(now.getTime() + UAE_UTC_OFFSET_MINUTES * MINUTE);
+/**
+ * The clinic's wall clock, in parts. `en-CA` writes the date as "YYYY-MM-DD" and `hourCycle`
+ * "h23" writes midnight as "00", so both parse directly. The IANA zone handles British
+ * Summer Time, so the clinic's hours never shift twice a year.
+ */
+const CLINIC_CLOCK = new Intl.DateTimeFormat("en-CA", {
+  timeZone: CLINIC.timeZone,
+  year: "numeric",
+  month: "2-digit",
+  day: "2-digit",
+  hour: "2-digit",
+  minute: "2-digit",
+  hourCycle: "h23",
+});
+
+/** The date and time at the clinic at `now`. */
+export function clinicClock(now: Date): ClinicClock {
+  const parts = Object.fromEntries(
+    CLINIC_CLOCK.formatToParts(now).map(({ type, value }) => [type, value]),
+  );
   return {
-    date: shifted.toISOString().slice(0, 10),
-    minutes: shifted.getUTCHours() * 60 + shifted.getUTCMinutes(),
+    date: `${parts.year}-${parts.month}-${parts.day}`,
+    minutes: Number(parts.hour) * 60 + Number(parts.minute),
   };
 }
 
@@ -63,7 +76,7 @@ const daysBetween = (from: string, to: string) =>
  */
 export function startTimes(date: string, now: Date): number[] {
   if (!isIsoDate(date)) return [];
-  const clock = uaeClock(now);
+  const clock = clinicClock(now);
   const dayOffset = daysBetween(clock.date, date);
   if (dayOffset < 0 || dayOffset >= BOOKING_DAYS) return [];
 
@@ -74,7 +87,7 @@ export function startTimes(date: string, now: Date): number[] {
 
 /** Dates that still have at least one start time, from today on. */
 export function bookableDates(now: Date): string[] {
-  const today = uaeClock(now).date;
+  const today = clinicClock(now).date;
   return Array.from({ length: BOOKING_DAYS }, (_, index) => addDays(today, index)).filter(
     (date) => startTimes(date, now).length > 0,
   );

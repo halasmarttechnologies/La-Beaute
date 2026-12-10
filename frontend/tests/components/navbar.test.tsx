@@ -83,7 +83,7 @@ describe("Navbar", () => {
         expect(link).toHaveAttribute("href", href);
         expect(link).toHaveTextContent(code);
       });
-      expect(within(services).getByRole("link", { name: "View all services" })).toHaveAttribute(
+      expect(within(services).getByRole("link", { name: "View all treatments" })).toHaveAttribute(
         "href",
         "/services",
       );

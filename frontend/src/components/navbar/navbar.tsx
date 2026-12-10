@@ -54,7 +54,7 @@ export function Navbar() {
               className="text-[32px] leading-none tracking-[-0.04em] lowercase transition-opacity hover:opacity-80 sm:text-[40px] xl:text-5xl"
             >
               {SITE_NAME}
-              {/* The brand mark ends in a dot; decorative, so the link is still read as "Restora". */}
+              {/* The brand mark ends in a dot; decorative, so the link is still read as "La Beauté". */}
               <span aria-hidden="true">.</span>
             </Link>
 

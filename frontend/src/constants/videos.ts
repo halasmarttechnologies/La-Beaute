@@ -1,7 +1,9 @@
 import type { VideoAsset } from "@/types/video";
 
 /**
- * Every background video on the site, in one place. Each video lives in its own folder in
+ * Every background video on the site, in one place. NOTE: the files are the previous brand's
+ * footage, kept so the layout keeps its proportions; replace them with La Beauté's own.
+ * Each video lives in its own folder in
  * `public/videos/` with its encoded files and posters; see "Adding or replacing a video" in
  * documentation/architecture/frontend-architecture.md for how to encode them.
  *
@@ -43,10 +45,10 @@ export const VIDEOS = {
     },
   },
   /*
-   * "you + restora" gallery: portrait clips drawn at most ~560 px wide, so one 720px-wide file
+   * "you + la beauté" gallery: portrait clips drawn at most ~560 px wide, so one 720px-wide file
    * each. Shot in 4K and encoded at 25 fps; see `HOME_BRAND_STORY` for their order.
    */
-  /** A client in a Restora robe. */
+  /** A client in a white robe. Unused: it shows the previous brand's name. */
   galleryRobe: {
     sources: [{ src: "/videos/gallery/restora-robe.mp4" }],
     poster: { src: "/videos/gallery/restora-robe-poster.webp", width: 720, height: 1280 },
@@ -66,7 +68,7 @@ export const VIDEOS = {
     sources: [{ src: "/videos/gallery/leg-massage-close-up.mp4" }],
     poster: { src: "/videos/gallery/leg-massage-close-up-poster.webp", width: 720, height: 1280 },
   },
-  /** A massage table dressed in a Restora towel. */
+  /** A treatment table dressed in a towel. Unused: it shows the previous brand's name. */
   galleryTable: {
     sources: [{ src: "/videos/gallery/restora-table.mp4" }],
     poster: { src: "/videos/gallery/restora-table-poster.webp", width: 720, height: 1280 },

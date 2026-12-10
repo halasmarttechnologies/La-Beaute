@@ -6,7 +6,7 @@ import type { PillLinkProps } from "./pill-link.types";
 
 const TONES = {
   light: "border-brand-white text-brand-white hover:bg-brand-white hover:text-brand-black",
-  dark: "border-brand-black text-brand-black hover:bg-brand-black hover:text-brand-white",
+  dark: "border-brand-accent text-brand-accent hover:bg-brand-accent hover:text-brand-white",
 } as const;
 
 /** Outlined pill button used for calls to action. */

@@ -6,84 +6,85 @@ import { SITE_NAME } from "@/constants/site";
 /** Approved brand copy; photographs come from the shared library in `constants/photos.ts`. */
 export const ABOUT_CONTENT: AboutProps = {
   hero: {
-    heading: "Luxury mobile massage for men and women.",
+    heading: "Where expertise meets natural skin health.",
     action: { label: "Book on WhatsApp", href: "/book" },
-    imageSrc: PHOTOS.signatureRestora.src,
+    imageSrc: PHOTOS.facial.src,
   },
   founderNote: {
-    heading: "Who we are",
-    quote: `${SITE_NAME} is a massage and bodywork brand built around the way people live today. A spa visit usually means traffic, parking and a waiting room. We remove those steps. Our therapists visit villas, townhouses, penthouses and hotel suites. They arrive with a professional table, fresh linens and Salt&Mūd products. When your session ends, you are already home.`,
+    heading: "Our practice",
+    quote: `${SITE_NAME} is a modern skin and hair clinic in Bradford, founded by Dr Aqib with a simple aim: honest, effective, results-driven aesthetic care. The idea came from seeing how hard it is to find treatment that is genuinely reliable and suited to the individual. Every concern is assessed carefully, and each plan is designed with precision rather than trends or quick fixes. Our goal is not only to improve how you look, but to leave your skin and hair healthier than we found them.`,
     signOff: `The ${SITE_NAME} team`,
   },
   offering: {
-    heading: "our treatments",
-    body: "Choose from six treatments, each with a clear purpose.",
+    heading: "what we offer",
+    body: "Six treatments across face, body and hair, each with a clear purpose.",
     action: { label: "The menu", href: "/services" },
     // Every treatment on the menu, so names and links stay in sync.
     links: SERVICES.map(({ name, href }) => ({ label: name, href })),
-    imageSrc: PHOTOS.swedishRelaxation.src,
+    imageSrc: PHOTOS.skinCheck.src,
   },
   services: FEATURED_SERVICES,
   statement: {
-    heading: "Our name reflects our purpose: to help you RESTORE, RELAX and RENEW.",
-    imageSrc: PHOTOS.deepTissue.src,
+    heading: "A clinic built on EXPERIENCE, TRUST and real RESULTS.",
+    imageSrc: PHOTOS.plasmaTreatment.src,
   },
   philosophy: {
-    heading: "what makes the experience different",
-    body: "A good massage involves more than pressure. The setting, the preparation and the attention to your needs also shape how you feel.",
+    heading: "how we work",
+    body: "Good aesthetic treatment is mostly judgement: knowing what will help, what will not, and when to do less.",
     items: [
       {
-        title: "we listen first",
-        body: "Every body carries a different day. Tell us where you feel tight, how much pressure you enjoy and which areas to avoid. Your therapist then shapes the session around you.",
+        title: "we assess before we treat",
+        body: "Every visit starts with a consultation. We examine the area, ask about your medical history and tell you honestly what is achievable, including when the answer is nothing at all.",
       },
       {
-        title: "we bring the spa to you",
-        body: "You do not need to prepare equipment. Just choose a quiet spot with enough room for a massage table. Your luxury mobile massage turns that corner into a calm retreat.",
+        title: "we plan, then we price",
+        body: "You leave the consultation with a written plan and the cost in front of you. There are no decisions made under pressure and nothing added on the day.",
       },
       {
-        title: "we respect your space",
-        body: "Your home is personal. We aim to keep every visit calm, neat and discreet, from arrival to goodbye.",
+        title: "we build slowly",
+        body: "Results are staged across appointments rather than forced into one. It costs you less in the long run and it is why our work does not announce itself.",
       },
       {
-        title: "we fit your schedule",
-        body: "Early starts and late finishes are part of modern life. You can book daily from 9 am, with the last booking at midnight.",
+        title: "we follow up",
+        body: "Every treatment includes a review appointment. We photograph the same areas each time, because real change is easier to measure than to remember.",
       },
     ],
-    imageSrc: PHOTOS.warmOil.src,
+    imageSrc: PHOTOS.treatmentRoom.src,
   },
   techniques: {
     heading: "how your visit works",
-    body: "Five-star care should feel simple.",
+    body: "Clinical care should feel straightforward.",
     techniques: [
       {
-        name: "Book",
+        name: "Consult",
         description:
-          "Send us your treatment, session length, location and preferred time. You can choose 60, 90 or 120 minutes.",
-        imageSrc: PHOTOS.towel.src,
+          "A free, unhurried consultation: your concerns, your history, an examination and a written, costed plan.",
+        imageSrc: PHOTOS.consultation.src,
       },
       {
-        name: "Relax",
-        description: "Your therapist arrives with the essentials and sets up your space.",
-        imageSrc: PHOTOS.headAndFace.src,
+        name: "Treat",
+        description:
+          "Your treatment in a clean, private clinic room on North Parade, with numbing where it helps and time taken to keep you comfortable.",
+        imageSrc: PHOTOS.dermalFillers.src,
       },
       {
-        name: "Restore",
+        name: "Review",
         description:
-          "Settle in and enjoy your session. Afterwards, rest, drink some water and keep your evening easy.",
-        imageSrc: PHOTOS.robeAndSerum.src,
+          "Written aftercare before you leave, and a review appointment so we can see how the result has settled.",
+        imageSrc: PHOTOS.skinAssessment.src,
       },
     ],
   },
   promise: {
     heading: "Our promise",
     claims: [
-      "professional table",
-      "fresh linens",
-      "Salt&Mūd products",
-      "men and women welcome",
-      "daily from 9 am to midnight",
+      "free consultation",
+      "trained clinicians",
+      "written, costed plans",
+      "no unnecessary procedures",
+      "aftercare and review included",
     ],
     action: { label: "Book on WhatsApp", href: "/book" },
-    imageSrc: PHOTOS.handsAndWrists.src,
+    imageSrc: PHOTOS.scalpTreatment.src,
   },
 };

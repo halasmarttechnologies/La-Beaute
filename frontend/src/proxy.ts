@@ -3,7 +3,7 @@ import { NextResponse, type NextRequest } from "next/server";
 import { comingSoonDecision } from "@/lib/coming-soon";
 
 const COMING_SOON_PATH = "/coming-soon";
-const PREVIEW_COOKIE = "restora_preview";
+const PREVIEW_COOKIE = "la_beaute_preview";
 const THIRTY_DAYS = 60 * 60 * 24 * 30;
 
 /**

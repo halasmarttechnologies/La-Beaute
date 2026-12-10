@@ -52,7 +52,7 @@ export function quote(
 
 const NUMBER = new Intl.NumberFormat(LOCALE);
 
-/** "AED 1,380". */
-export function formatAed(amount: number): string {
-  return `AED ${NUMBER.format(amount)}`;
+/** "£1,380". */
+export function formatGbp(amount: number): string {
+  return `£${NUMBER.format(amount)}`;
 }

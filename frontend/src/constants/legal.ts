@@ -3,11 +3,12 @@ import { SITE_NAME } from "@/constants/site";
 
 /**
  * PLACEHOLDER legal copy, written to describe what the site actually does today. It is not
- * legal advice: have both documents reviewed by a qualified lawyer for the jurisdictions you
- * operate in, and update them whenever data handling changes (e.g. once the contact form and
- * newsletter are connected to an email provider).
+ * legal advice: have both documents reviewed by a UK solicitor (UK GDPR applies, and
+ * aesthetic treatment carries its own regulatory duties), and update them whenever data
+ * handling changes (e.g. once the contact form and newsletter are connected to an email
+ * provider). Health information entered at a consultation is special category data.
  */
-const LEGAL_UPDATED = "Last updated: 20 November 2026.";
+const LEGAL_UPDATED = "Last updated: 9 December 2026.";
 
 const CONTACT_LINK = { label: "Contact us", href: "/contact" } as const;
 
@@ -23,6 +24,7 @@ export const PRIVACY_POLICY: ContentPage = {
       paragraphs: ["We only collect information you choose to give us, plus basic technical data:"],
       list: [
         "Contact form: your name, email address, contact reason, topic, message and any images you attach.",
+        "Bookings: the treatment, date, time and details you enter on the booking page, which you send to us yourself over WhatsApp.",
         "Newsletter: your email address.",
         "Technical data: our hosting provider records standard server logs (such as IP address, browser type and the pages requested) to keep the site secure and running.",
       ],
@@ -30,7 +32,7 @@ export const PRIVACY_POLICY: ContentPage = {
     {
       heading: "How we use it",
       paragraphs: [
-        "We use your information to reply to your messages, manage bookings and send the newsletter you signed up for. Technical data is used only to operate, secure and improve the site.",
+        "We use your information to reply to your messages, manage appointments and send the newsletter you signed up for. Technical data is used only to operate, secure and improve the site.",
         "We do not sell your personal information or use it for advertising.",
       ],
     },
@@ -84,21 +86,21 @@ export const TERMS_OF_SERVICE: ContentPage = {
     {
       heading: "Bookings and cancellations",
       paragraphs: [
-        "Please arrive a few minutes before your appointment. Late arrivals may have a shorter treatment so the next guest is not delayed.",
+        "Please arrive a few minutes before your appointment at 10 North Parade, Bradford. Late arrivals may have a shorter appointment so the next client is not delayed.",
         "If you need to cancel or reschedule, please let us know at least 24 hours in advance. Late cancellations and missed appointments may be charged.",
       ],
     },
     {
-      heading: "Your health",
+      heading: "Consultations and your health",
       paragraphs: [
-        "Before your treatment, please tell your therapist about any medical conditions, injuries, allergies or pregnancy. Our treatments support wellbeing; they are not a substitute for medical advice or treatment.",
-        "Your therapist may adapt or decline a treatment if it would not be safe for you.",
+        "Every treatment is preceded by a consultation. You must tell your clinician about any medical conditions, medication, allergies, previous aesthetic treatment, pregnancy or breastfeeding. Treatment carried out on incomplete information may not be safe.",
+        "Your clinician may adapt, postpone or decline a treatment where it would not be safe or would not achieve what you are asking for. Aesthetic treatment carries risks, which are explained to you before you consent, and no result can be guaranteed.",
       ],
     },
     {
-      heading: "Gift cards",
+      heading: "Gift vouchers",
       paragraphs: [
-        "Gift cards can be used for any treatment on our menu, are valid for the period shown on the card and cannot be exchanged for cash.",
+        "Gift vouchers can be used towards any treatment on our menu, are valid for the period shown on the voucher and cannot be exchanged for cash. The recipient still has a consultation before any treatment is carried out.",
       ],
     },
     {

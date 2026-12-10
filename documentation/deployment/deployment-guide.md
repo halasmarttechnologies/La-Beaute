@@ -35,13 +35,13 @@ frontend workspace:
 
 Environment variables: none are required. `NEXT_PUBLIC_SITE_URL` is optional; without it the
 site URL falls back to Vercel's `VERCEL_PROJECT_PRODUCTION_URL` (see `src/config/site.ts`).
-**Set it to `https://www.restora.ae`** to pin the address every canonical link, preview and
+**Set it to `https://www.la-beaute.co.uk`** to pin the address every canonical link, preview and
 the sitemap use: Vercel picks the fallback itself, and canonicals must name the address that
-serves the page (not `restora.ae`, which redirects).
+serves the page (not `la-beaute.co.uk`, which redirects).
 
-**Search Console**: add the property `https://www.restora.ae`, choose the "HTML tag" method,
+**Search Console**: add the property `https://www.la-beaute.co.uk`, choose the "HTML tag" method,
 put its code in `GOOGLE_SITE_VERIFICATION`, redeploy, verify, then submit
-`https://www.restora.ae/sitemap.xml`. Preview deployments are never indexed (they send
+`https://www.la-beaute.co.uk/sitemap.xml`. Preview deployments are never indexed (they send
 `X-Robots-Tag: noindex` and disallow everything in `robots.txt`).
 
 Link previews (WhatsApp, iMessage, Facebook, LinkedIn, X, Slack) need absolute URLs, so they
