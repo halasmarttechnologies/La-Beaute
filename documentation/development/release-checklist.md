@@ -118,6 +118,24 @@ That runs, in order:
 - [ ] **The owner has approved.** Claude never merges a pull request and never enables
       auto-merge.
 
+`main` is protected on GitHub, so this is enforced rather than merely agreed:
+
+| Rule                                     | Effect                                 |
+| ---------------------------------------- | -------------------------------------- |
+| Pull request required                    | No direct push to `main`, by anyone    |
+| `CI / Format, lint, types, tests, build` | Must pass before merge                 |
+| `CI / Production dependency audit`       | Must pass before merge                 |
+| Branch must be up to date                | Bring `main` in before merging         |
+| Conversations must be resolved           | No merging over an open review comment |
+| Force pushes and branch deletion         | Blocked                                |
+| Applies to administrators                | Yes — the owner is not exempt          |
+
+Approving reviews are **not** required, because a sole maintainer cannot approve their own
+pull request: the owner's approval is the act of merging. Raise
+`required_approving_review_count` to 1 once a second person can review. In a real emergency
+an administrator can turn protection off in Settings → Branches, fix `main` and turn it back
+on — a deliberate, logged act, not a shortcut.
+
 ## 6. Staging and production verification
 
 - [ ] The Vercel **preview deployment** for the branch has been opened and tested — this is
@@ -153,5 +171,4 @@ so rather than pretending otherwise.
 | ------------------------------------ | ------------------------------------------------------------------------ |
 | Playwright / browser tests           | Not configured. Stage 2 is manual. `testing-strategy.md` has it planned. |
 | Error monitoring (Sentry or similar) | Not installed. Stage 7 relies on Vercel logs and a manual check.         |
-| Branch protection on `main`          | Not enabled on GitHub. The rule above is honoured by hand until it is.   |
 | Lighthouse / performance budget      | Not automated. Performance is checked by eye against the caching notes.  |

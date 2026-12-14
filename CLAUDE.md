@@ -7,6 +7,10 @@ Read this before changing anything in this repository.
 Vercel deploys every push to `main` straight to the live site. **Never commit, push or
 force-push to `main`, and never merge or deploy without the owner's approval.**
 
+GitHub enforces this: `main` is a protected branch, so it takes a pull request with both CI
+checks green, administrators included. Protection is a safety net, not the rule — the rule is
+below.
+
 Every change — however small — goes through
 [the release checklist](documentation/development/release-checklist.md). The short version:
 
