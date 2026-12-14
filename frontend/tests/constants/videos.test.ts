@@ -80,14 +80,14 @@ describe("the home hero", () => {
 
   it("plays a wide crop of the same film on laptops and desktops", () => {
     expect(desktop).toEqual({
-      src: "/videos/hero/hero-wide-1080p-v2.mp4",
+      src: "/videos/hero/hero-wide-1080p-v3.mp4",
       media: "(min-width: 1024px)",
     });
   });
 
   it("plays its own upright video on phones and tablets held upright", () => {
     expect(mobile).toEqual({
-      src: "/videos/hero/hero-mobile-v2.mp4",
+      src: "/videos/hero/hero-mobile-v3.mp4",
       media: "(max-width: 1023px) and (orientation: portrait)",
     });
   });
@@ -96,13 +96,13 @@ describe("the home hero", () => {
     expect(VIDEOS.hero.poster.variants).toEqual([
       expect.objectContaining({
         media: mobile.media,
-        src: "/videos/hero/hero-poster-mobile-v2.webp",
+        src: "/videos/hero/hero-poster-mobile-v3.webp",
       }),
     ]);
   });
 
   it("falls back to a smaller wide file elsewhere, e.g. a phone on its side", () => {
-    expect(fallback).toEqual({ src: "/videos/hero/hero-wide-720p-v2.mp4" });
+    expect(fallback).toEqual({ src: "/videos/hero/hero-wide-720p-v3.mp4" });
   });
 
   it("cuts every version from the same film, so each screen sees one piece of footage", () => {

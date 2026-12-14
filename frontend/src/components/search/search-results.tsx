@@ -3,7 +3,7 @@ import Link from "next/link";
 
 import type { SearchResultsProps } from "./search.types";
 
-/** Matching services as rows: photo, code and category, name, and a one-line description. */
+/** Matching treatments as rows: photo, code and category, name, and a one-line description. */
 export function SearchResults({ services }: SearchResultsProps) {
   return (
     <ul className="mt-4 flex flex-col gap-2">
@@ -20,7 +20,7 @@ export function SearchResults({ services }: SearchResultsProps) {
               <span className="text-[11px] text-brand-black/60">
                 {code} · {category}
               </span>
-              <span data-result-name className="text-sm uppercase">
+              <span data-result-name className="text-sm lowercase">
                 {name}
               </span>
               <span className="truncate text-xs text-brand-black/70">{description}</span>

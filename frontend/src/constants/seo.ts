@@ -97,4 +97,49 @@ export const SERVICE_SEO = {
     description:
       "Laser hair regrowth at La Beauté, Bradford: low-level laser therapy and scalp micro-needling for thinning hair, for men and women. Free consultation.",
   },
+  "lip-pigmentation": {
+    title: "Lip Pigmentation in Bradford",
+    description:
+      "Lip pigmentation at La Beauté, Bradford: semi-permanent colour that evens out dark or uneven lips and keeps them looking like your own. Book a patch test.",
+  },
+  "under-eye-treatment": {
+    title: "Under-Eye Treatment in Bradford",
+    description:
+      "Under-eye treatment at La Beauté, Bradford: skin boosters and tear-trough filler for dark circles, hollows and fine lines. Free consultation first.",
+  },
+  "skin-assessment": {
+    title: "Skin Assessment in Bradford",
+    description:
+      "Professional skin assessment at La Beauté, Bradford: a diagnostic scan of hydration, pigment, pores and texture, with a written plan you can act on.",
+  },
+  "mole-removal": {
+    title: "Mole Removal in Bradford",
+    description:
+      "Cosmetic mole removal at La Beauté, Bradford: benign moles removed by cautery, laser or minor excision under local anaesthetic. Assessed before treatment.",
+  },
+  "melasma-treatment": {
+    title: "Melasma Treatment in Bradford",
+    description:
+      "Melasma treatment at La Beauté, Bradford: a gentle, graded course for hormonal pigmentation, safe for every skin tone. Book a free consultation.",
+  },
+  "stretch-mark-treatment": {
+    title: "Stretch Mark Treatment in Bradford",
+    description:
+      "Stretch mark treatment at La Beauté, Bradford: micro-needling, laser and radiofrequency to soften new and old striae. Honest advice on what is possible.",
+  },
+  "skin-tag-removal": {
+    title: "Skin Tag Removal in Bradford",
+    description:
+      "Skin tag removal at La Beauté, Bradford: quick, clean cautery removal from the neck, underarms and eyelids, usually in one short appointment.",
+  },
+  "hair-consultation": {
+    title: "Hair Loss Consultation in Bradford",
+    description:
+      "Hair and scalp consultation at La Beauté, Bradford: scalp imaging and an honest diagnosis of thinning or shedding before any treatment is recommended.",
+  },
+  "micro-needling": {
+    title: "Micro-Needling in Bradford",
+    description:
+      "Micro-needling at La Beauté, Bradford: collagen induction for acne scarring, open pores and fine lines, with PRP available. Safe for all skin tones.",
+  },
 } as const satisfies Record<string, PageSeo>;

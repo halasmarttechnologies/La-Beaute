@@ -61,34 +61,49 @@ export function ContactForm({
             error={errors.name}
             required
           />
-          <TextField
-            name="email"
-            label={messages.contactForm.email}
-            type="email"
-            autoComplete="email"
-            defaultValue={values?.email}
-            error={errors.email}
-            required
-          />
-          <SelectField
-            // A <select> ignores later `defaultValue` changes, so React's post-submit form
-            // reset would clear it. Remounting with the returned value keeps the choice.
-            key={values?.reason ?? ""}
-            name="reason"
-            label={messages.contactForm.reason}
-            options={reasons}
-            defaultValue={values?.reason ?? ""}
-            error={errors.reason}
-            required
-          />
-          <TextField
-            name="topic"
-            label={messages.contactForm.topic}
-            maxLength={CONTACT_LIMITS.topic}
-            defaultValue={values?.topic}
-            error={errors.topic}
-            required
-          />
+          {/* Paired on wider screens, stacked on a phone, as on the clinic's own form. */}
+          <div className="grid gap-3 sm:grid-cols-2">
+            <TextField
+              name="phone"
+              label={messages.contactForm.phone}
+              type="tel"
+              inputMode="tel"
+              autoComplete="tel"
+              maxLength={CONTACT_LIMITS.phone}
+              defaultValue={values?.phone}
+              error={errors.phone}
+            />
+            <TextField
+              name="email"
+              label={messages.contactForm.email}
+              type="email"
+              autoComplete="email"
+              defaultValue={values?.email}
+              error={errors.email}
+              required
+            />
+          </div>
+          <div className="grid gap-3 sm:grid-cols-2">
+            <SelectField
+              // A <select> ignores later `defaultValue` changes, so React's post-submit form
+              // reset would clear it. Remounting with the returned value keeps the choice.
+              key={values?.reason ?? ""}
+              name="reason"
+              label={messages.contactForm.reason}
+              options={reasons}
+              defaultValue={values?.reason ?? ""}
+              error={errors.reason}
+              required
+            />
+            <TextField
+              name="topic"
+              label={messages.contactForm.topic}
+              maxLength={CONTACT_LIMITS.topic}
+              defaultValue={values?.topic}
+              error={errors.topic}
+              required
+            />
+          </div>
           <TextAreaField
             name="details"
             label={messages.contactForm.details}

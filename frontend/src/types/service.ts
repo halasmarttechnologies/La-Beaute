@@ -26,6 +26,8 @@ export interface FeaturedService {
   readonly description: string;
   readonly duration: string;
   readonly href: string;
-  /** Photo filling the card. */
+  /** Line-art mark shown at rest. */
+  readonly iconSrc: string;
+  /** Photo revealed on hover or focus. */
   readonly imageSrc: string;
 }

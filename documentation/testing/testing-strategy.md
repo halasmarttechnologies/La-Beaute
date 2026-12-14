@@ -36,7 +36,7 @@ Tests live in each workspace's `tests/` directory, mirroring `src/`.
   closed and `inert`, opens from `Menu`, lists every service (code, name, link) and "View all
   services", includes every other page link, closes on Escape (focus returns), on a followed
   link and on a tap outside.
-- `frontend/tests/components/search-dialog.test.tsx`: Search opens a modal dialog, lists every
+- `frontend/tests/components/search.test.tsx`: Search drops a panel open under the navbar, lists every
   service, filters as you type (count announced), links results, explains no results with a
   link to all services, closes from its button or a chosen result.
 - `frontend/tests/lib/search.test.ts`: empty query, case, description, category, keywords,

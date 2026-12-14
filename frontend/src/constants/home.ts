@@ -73,8 +73,8 @@ export const HOME_BRAND_STORY: BrandStoryProps = {
     items: [
       {
         type: "video",
-        video: VIDEOS.galleryCityView,
-        alt: "A practitioner treating a client beside a window over the city",
+        video: VIDEOS.galleryFacialCouch,
+        alt: "A practitioner cleansing a client's face at the treatment couch",
       },
       {
         type: "image",
@@ -83,8 +83,8 @@ export const HOME_BRAND_STORY: BrandStoryProps = {
       },
       {
         type: "video",
-        video: VIDEOS.galleryTerrace,
-        alt: "Two clients being treated side by side",
+        video: VIDEOS.galleryHandsOnFace,
+        alt: "Gloved hands working along a client's cheek and jaw",
       },
       {
         type: "image",
@@ -93,8 +93,8 @@ export const HOME_BRAND_STORY: BrandStoryProps = {
       },
       {
         type: "video",
-        video: VIDEOS.galleryLegCloseUp,
-        alt: "Close-up of a practitioner's hands at work",
+        video: VIDEOS.galleryDeviceFacial,
+        alt: "A clinician guiding a handheld device across a client's skin",
       },
       {
         type: "image",
@@ -103,8 +103,8 @@ export const HOME_BRAND_STORY: BrandStoryProps = {
       },
       {
         type: "video",
-        video: VIDEOS.galleryCityView,
-        alt: "A practitioner treating a client beside a window over the city",
+        video: VIDEOS.galleryFacialCouch,
+        alt: "A practitioner cleansing a client's face at the treatment couch",
       },
       {
         type: "image",
@@ -113,8 +113,8 @@ export const HOME_BRAND_STORY: BrandStoryProps = {
       },
       {
         type: "video",
-        video: VIDEOS.galleryTerrace,
-        alt: "Two clients being treated side by side",
+        video: VIDEOS.galleryHandsOnFace,
+        alt: "Gloved hands working along a client's cheek and jaw",
       },
       {
         type: "image",
@@ -123,8 +123,8 @@ export const HOME_BRAND_STORY: BrandStoryProps = {
       },
       {
         type: "video",
-        video: VIDEOS.galleryLegCloseUp,
-        alt: "Close-up of a practitioner's hands at work",
+        video: VIDEOS.galleryDeviceFacial,
+        alt: "A clinician guiding a handheld device across a client's skin",
       },
     ],
   },

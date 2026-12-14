@@ -11,6 +11,7 @@ const SERVICES: readonly FeaturedService[] = [
     description: "Deep cleansing, exfoliation and hydration in one session.",
     duration: "45 min",
     href: "/services/hydrafacial",
+    iconSrc: "/images/icons/hydrafacial-mark.webp",
     imageSrc: "/images/treatments/hydrafacial.jpg",
   },
   {
@@ -19,6 +20,7 @@ const SERVICES: readonly FeaturedService[] = [
     description: "Subtle volume and definition that still looks like you.",
     duration: "45 min",
     href: "/services/dermal-fillers",
+    iconSrc: "/images/icons/dermal-fillers-mark.webp",
     imageSrc: "/images/treatments/dermal-fillers.jpg",
   },
 ];
@@ -54,8 +56,8 @@ describe("FeaturedServices", () => {
   });
 
   it.each(SERVICES)(
-    "fills the card for $name with its photo, as a decorative image",
-    ({ name, imageSrc }) => {
+    "renders the mark and the hover photo for $name as decorative images",
+    ({ name, iconSrc, imageSrc }) => {
       renderSection();
 
       const card = screen.getByRole("heading", { name }).closest("article") as HTMLElement;
@@ -64,7 +66,10 @@ describe("FeaturedServices", () => {
       const sources = images.map((img) => decodeURIComponent(img.getAttribute("src") ?? ""));
 
       images.forEach((img) => expect(img).toHaveAttribute("alt", ""));
-      expect(sources).toEqual([expect.stringContaining(imageSrc)]);
+      expect(sources).toEqual([
+        expect.stringContaining(imageSrc),
+        expect.stringContaining(iconSrc),
+      ]);
     },
   );
 });

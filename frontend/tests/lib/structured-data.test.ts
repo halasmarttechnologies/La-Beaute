@@ -18,7 +18,7 @@ import {
 
 const now = new Date("2026-12-08T12:00:00Z");
 const hydrafacial = SERVICES.find(({ name }) => name === "HydraFacial")!;
-const dermalFillers = SERVICES.find(({ name }) => name === "Dermal Fillers")!;
+const skinTagRemoval = SERVICES.find(({ name }) => name === "Skin Tag Removal")!;
 
 describe("serializeJsonLd", () => {
   it("can't end its script element early, however the data is written", () => {
@@ -80,10 +80,10 @@ describe("serviceNode", () => {
 
   it("prices only the lengths the treatment offers", () => {
     expect(
-      serviceNode(dermalFillers, "Dermal fillers in Bradford.", now).offers.map(
+      serviceNode(skinTagRemoval, "Skin tag removal in Bradford.", now).offers.map(
         ({ price }) => price,
       ),
-    ).toEqual([75, 115]);
+    ).toEqual([75]);
   });
 });
 

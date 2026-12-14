@@ -113,7 +113,14 @@ describe("ContactForm", () => {
       status: "error",
       message: "Please check the highlighted fields.",
       errors: { email: "Please enter a valid email address." },
-      values: { name: "Jane", email: "nope", reason: "Feedback", topic: "Hi", details: "Text" },
+      values: {
+        name: "Jane",
+        phone: "",
+        email: "nope",
+        reason: "Feedback",
+        topic: "Hi",
+        details: "Text",
+      },
     });
     const form = renderForm();
 

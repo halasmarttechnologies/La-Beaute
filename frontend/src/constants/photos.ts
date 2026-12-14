@@ -10,6 +10,7 @@ export interface Photo extends StillImage {
  *
  * - `treatments/` — one photo per treatment on the menu.
  * - `details/` — close-ups used across editorial rows, banners and the gallery.
+ * - `icons/` — the line-art treatment marks of `ICONS`, below.
  *
  * Pages reference these entries instead of writing paths, so a photo is swapped once here
  * and changes everywhere it appears. The declared size is checked against the file on disk
@@ -66,6 +67,56 @@ export const PHOTOS = {
     width: 2000,
     height: 1336,
     alt: "A practitioner parting a seated client's hair to treat the scalp underneath",
+  },
+
+  /** Lips prepared before pigmentation work. */
+  lipPigmentation: {
+    src: "/images/treatments/lip-pigmentation.jpg",
+    width: 2000,
+    height: 1336,
+    alt: "A practitioner preparing a client's lips for treatment, the client lying back",
+  },
+  /** A fine needle under the eye, lying back. */
+  underEyeTreatment: {
+    src: "/images/treatments/under-eye-treatment.jpg",
+    width: 2000,
+    height: 1336,
+    alt: "A practitioner in gloves treating the skin beneath a client's eye with a fine needle",
+  },
+  /** A mole read through a hand lens. */
+  moleRemoval: {
+    src: "/images/treatments/mole-removal.jpg",
+    width: 2000,
+    height: 1336,
+    alt: "A clinician examining a mole on a client's shoulder through a hand lens",
+  },
+  /** The neck checked through a magnifier. */
+  skinTagRemoval: {
+    src: "/images/treatments/skin-tag-removal.jpg",
+    width: 2000,
+    height: 1336,
+    alt: "A clinician examining the skin on a client's neck through a magnifier",
+  },
+  /** Patches on the cheek, pointed out in daylight. */
+  melasmaTreatment: {
+    src: "/images/treatments/melasma-treatment.jpg",
+    width: 2000,
+    height: 1336,
+    alt: "A clinician pointing out an area of pigmentation on a client's cheek",
+  },
+  /** The pen drawn across the forehead. */
+  microNeedling: {
+    src: "/images/treatments/micro-needling.jpg",
+    width: 2000,
+    height: 1336,
+    alt: "A practitioner guiding a micro-needling pen across a client's forehead",
+  },
+  /** Stretch marks across the skin, close up. */
+  stretchMarks: {
+    src: "/images/treatments/stretch-marks.jpg",
+    width: 1500,
+    height: 1002,
+    alt: "A close view of stretch marks across the skin",
   },
 
   /** A jawline read by hand at the start of a consultation. */
@@ -153,3 +204,18 @@ export const PHOTOS = {
     alt: "A client smiling outdoors among autumn leaves",
   },
 } as const satisfies Record<string, Photo>;
+
+/**
+ * Line-art treatment marks in brand black on white, one per featured treatment. A service card
+ * shows its mark at rest and fades to the photograph on hover, so the two must read as a pair.
+ * Shown small and never cropped, unlike a photograph.
+ */
+export const ICONS = {
+  hydrafacial: { src: "/images/icons/hydrafacial-mark.webp", width: 640, height: 645 },
+  dermalFillers: { src: "/images/icons/dermal-fillers-mark.webp", width: 640, height: 299 },
+  laserHairRegrowth: {
+    src: "/images/icons/laser-hair-regrowth-mark.webp",
+    width: 640,
+    height: 482,
+  },
+} as const satisfies Record<string, StillImage>;

@@ -12,6 +12,7 @@ const REASONS = ["Bookings", "Feedback"];
 
 const VALID = {
   name: "Jane Doe",
+  phone: "07894 428853",
   email: "Jane@Example.com",
   reason: "Bookings",
   topic: "Moving my appointment",
@@ -41,6 +42,19 @@ describe("validateContactFields", () => {
 
     expect(errors).toEqual({});
     expect(values).toEqual({ ...VALID, email: "jane@example.com" });
+  });
+
+  it("accepts a message without a phone number, which is optional", () => {
+    const { values, errors } = validateContactFields(formWith({ ...VALID, phone: "" }), REASONS);
+
+    expect(errors).toEqual({});
+    expect(values.phone).toBe("");
+  });
+
+  it("rejects a phone number that is not a number", () => {
+    const { errors } = validateContactFields(formWith({ ...VALID, phone: "ring me" }), REASONS);
+
+    expect(errors.phone).toBeTruthy();
   });
 
   it("trims surrounding whitespace", () => {

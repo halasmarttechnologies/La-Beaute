@@ -2,7 +2,13 @@ import { normalizeEmail } from "@/lib/email";
 import { messages } from "@/i18n";
 
 /** Maximum characters accepted per field (also enforced in the browser with `maxLength`). */
-export const CONTACT_LIMITS = { name: 100, topic: 150, details: 5000, detailsMin: 10 } as const;
+export const CONTACT_LIMITS = {
+  name: 100,
+  phone: 30,
+  topic: 150,
+  details: 5000,
+  detailsMin: 10,
+} as const;
 
 /**
  * Optional image attachments. The total stays under Vercel's 4.5 MB request limit (see
@@ -14,7 +20,7 @@ export const ATTACHMENT_LIMITS = {
   types: ["image/jpeg", "image/png", "image/webp"],
 } as const;
 
-export type ContactField = "name" | "email" | "reason" | "topic" | "details";
+export type ContactField = "name" | "phone" | "email" | "reason" | "topic" | "details";
 export type ContactValues = Record<ContactField, string>;
 export type ContactErrors = Partial<Record<ContactField | "attachments", string>>;
 
@@ -32,6 +38,9 @@ export type ContactState =
 
 export const CONTACT_IDLE: ContactState = { status: "idle" };
 
+/** Digits, spaces and the usual separators, 7 to 20 characters: loose enough for any country. */
+const PHONE_PATTERN = /^\+?[\d\s().-]{7,20}$/;
+
 const text = (formData: FormData, field: ContactField) => {
   const value = formData.get(field);
   return typeof value === "string" ? value.trim() : "";
@@ -44,6 +53,7 @@ export function validateContactFields(
 ): { values: ContactValues; errors: ContactErrors } {
   const values: ContactValues = {
     name: text(formData, "name"),
+    phone: text(formData, "phone"),
     email: text(formData, "email"),
     reason: text(formData, "reason"),
     topic: text(formData, "topic"),
@@ -54,6 +64,11 @@ export function validateContactFields(
   if (!values.name) errors.name = messages.formMessages.nameRequired;
   else if (values.name.length > CONTACT_LIMITS.name)
     errors.name = messages.formMessages.nameTooLong;
+
+  // Optional, so an empty field is fine; anything typed has to look like a number.
+  if (values.phone && !PHONE_PATTERN.test(values.phone)) {
+    errors.phone = messages.formMessages.invalidPhone;
+  }
 
   const email = normalizeEmail(values.email);
   if (email) values.email = email;

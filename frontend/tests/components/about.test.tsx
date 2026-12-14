@@ -32,6 +32,7 @@ const content: AboutProps = {
       description: "Test service description.",
       duration: "60 min",
       href: "/services/test",
+      iconSrc: "/images/icon.webp",
       imageSrc: "/images/photo.webp",
     },
   ],
