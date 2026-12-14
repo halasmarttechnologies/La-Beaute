@@ -137,6 +137,11 @@ compiles to `backend/dist/` to keep the build pipeline verified.
 
 ## Pre-deployment checklist
 
+Every release runs the full
+[release checklist](../development/release-checklist.md) first — branch, verify,
+browser test, security pass, pull request, approval, preview deployment, then
+production. The items below are the ones specific to this deployment:
+
 - `npm run verify` passes.
 - Environment variables are set for the target environment.
 - The site is served over HTTPS (required by the HSTS and `upgrade-insecure-requests` headers).

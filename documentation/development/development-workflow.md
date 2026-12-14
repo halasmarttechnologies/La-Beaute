@@ -22,12 +22,18 @@ Target one workspace with `--workspace=frontend` or `--workspace=backend`.
 
 ## Change workflow
 
-1. Branch from `main` (`feature/<short-name>`, `fix/<short-name>`).
+1. Branch from `main` (`feature/<short-name>`, `fix/<short-name>`, `chore/<short-name>`).
+   Never commit on `main`: it is the production branch and Vercel deploys every push to it.
 2. Write a failing test describing the behaviour (see
    [testing-strategy.md](../testing/testing-strategy.md)).
 3. Implement the minimum to pass, then refactor.
 4. Update any documentation affected by the change.
 5. Run `npm run verify`, then open a pull request.
+
+Before any of that work reaches the live site it goes through every stage of the
+[release checklist](release-checklist.md): code quality, browser testing, security checks,
+automated checks, pull request and approval, staging verification, then deployment. Nothing
+is merged or deployed without the owner's approval.
 
 ## Adding dependencies
 

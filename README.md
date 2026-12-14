@@ -10,6 +10,10 @@ This repository is an npm-workspaces monorepo:
 | [backend/](backend/README.md)    | TypeScript backend foundation                 |
 | [documentation/](documentation/) | Architecture, standards, testing, deployment  |
 
+Before changing anything, read [CLAUDE.md](CLAUDE.md) — the working agreement — and the
+[release checklist](documentation/development/release-checklist.md). `main` is the production
+branch: work on a branch and open a pull request.
+
 ## Requirements
 
 - Node.js 20.9 or later
